@@ -1,0 +1,110 @@
+---
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '@/config/site';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'tr' } = Astro.props;
+const t = useTranslations(locale);
+---
+<section class="cta section" id="iletisim" aria-labelledby="cta-title" data-cta-zone>
+  <div class="container cta__inner">
+    <p class="label cta__label" data-reveal="fade">{t.cta.label}</p>
+    <h2 class="cta__title" id="cta-title" data-reveal="lines" style="--d:1">
+      {t.cta.title.map((line, i) => (
+        <span class="line" style={`--i:${i}`}><span>{i === 1 ? <em>{line}</em> : line}</span></span>
+      ))}
+    </h2>
+    <p class="lead muted cta__body" data-reveal style="--d:3">{t.cta.body}</p>
+
+    <div class="cta__actions" data-reveal style="--d:4">
+      <a class="btn btn--champagne cta__btn" href={whatsappLink(t.cta.whatsappMessage)} target="_blank" rel="noopener">
+        <Icon name="whatsapp" class="btn__icon" />
+        <span>{t.cta.button}</span>
+        <span class="btn__arrow" aria-hidden="true">→</span>
+        <span class="visually-hidden">{t.a11y.newTab}</span>
+      </a>
+      <p class="cta__number">{site.contact.whatsappDisplay}</p>
+      <a class="link-arrow cta__form-link" href="/talep">
+        <span>{t.enquiry.homeLink}</span>
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <p class="cta__note" data-reveal="fade" style="--d:5">{t.cta.note}</p>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    background:
+      radial-gradient(60% 50% at 15% 0%, rgb(221 211 195 / 0.55), transparent 70%),
+      radial-gradient(50% 60% at 100% 100%, rgb(200 169 107 / 0.12), transparent 70%),
+      var(--fc-ivory);
+    text-align: center;
+  }
+
+  .cta__inner {
+    display: grid;
+    justify-items: center;
+  }
+
+  .cta__title {
+    margin-top: var(--space-8);
+    font-size: clamp(2.625rem, 7vw, 6.5rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+
+  .cta__title em {
+    font-style: italic;
+  }
+
+  .cta__body {
+    margin-top: var(--space-8);
+    max-width: 36ch;
+  }
+
+  .cta__actions {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-12);
+    width: 100%;
+  }
+
+  .cta__btn {
+    min-height: 3.75rem;
+    padding-inline: var(--space-12);
+  }
+
+  .cta__number {
+    font-size: var(--font-size-small);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--fc-ink-muted);
+  }
+
+  .cta__form-link:focus-visible {
+    outline-color: var(--fc-charcoal);
+  }
+
+  .cta__note {
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: var(--border-subtle);
+    font-size: var(--font-size-small);
+    color: var(--fc-ink-muted);
+  }
+
+  @media (max-width: 29.99rem) {
+    .cta__btn {
+      width: 100%;
+      padding-inline: var(--space-6);
+    }
+  }
+</style>

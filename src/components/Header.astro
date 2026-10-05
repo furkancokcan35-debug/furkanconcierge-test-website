@@ -1,0 +1,419 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '@/config/site';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'tr' } = Astro.props;
+const t = useTranslations(locale);
+const wa = whatsappLink(t.cta.whatsappMessage);
+// In-page anchors live on the home page; prefix them on sub-pages.
+const isHome = Astro.url.pathname === '/';
+const href = (h: string) => (h.startsWith('#') && !isHome ? `/${h}` : h);
+const current = (h: string) => (h === Astro.url.pathname.replace(/\/$/, '') ? 'page' : undefined);
+---
+<header class="header" data-header>
+  <div class="header__bar container">
+    <a href={isHome ? '#top' : '/'} class="header__logo" aria-label={t.a11y.home}>
+      <Logo class="header__logo-full" />
+      <Logo variant="monogram" class="header__logo-mono" />
+    </a>
+
+    <nav class="header__nav" aria-label={t.a11y.mainNav}>
+      <ul role="list">
+        {t.nav.map((item) => (
+          <li><a class="header__link" href={href(item.href)} aria-current={current(item.href)}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="header__cta" href={wa} target="_blank" rel="noopener">
+      <Icon name="whatsapp" class="header__cta-icon" />
+      <span>{t.navCta}</span>
+      <span class="visually-hidden">{t.a11y.newTab}</span>
+    </a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <span class="header__toggle-text" data-open-label={t.menuLabel} data-close-label={t.closeLabel}>{t.menuLabel}</span>
+      <span class="header__toggle-lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="menu grain" id="mobile-menu" data-menu hidden>
+    <div class="menu__inner container">
+      <nav aria-label={t.a11y.mainNav}>
+        <ol class="menu__list" role="list">
+          {t.nav.map((item, i) => (
+            <li style={`--i:${i}`}>
+              <a class="menu__link" href={href(item.href)} aria-current={current(item.href)} data-menu-link>
+                <span class="menu__num">0{i + 1}</span>
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="menu__foot" style={`--i:${t.nav.length}`}>
+        <a class="btn btn--light menu__cta" href={wa} target="_blank" rel="noopener">
+          <Icon name="whatsapp" class="btn__icon" />
+          <span>{t.hero.secondaryCta}</span>
+          <span class="btn__arrow" aria-hidden="true">→</span>
+          <span class="visually-hidden">{t.a11y.newTab}</span>
+        </a>
+        <p class="menu__meta">
+          <span>{site.contact.whatsappDisplay}</span>
+          <span>{site.city} · {site.languages.join(' · ')}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    color: var(--fc-white); /* sits on the shaded hero, so the bar starts light */
+    transition: transform 700ms var(--ease-luxury);
+  }
+
+  /* Surface fades in behind the bar on scroll (opacity only) */
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    height: var(--header-height);
+    background: rgb(244 240 232 / 0.86);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid var(--fc-line);
+    opacity: 0;
+    transition: opacity var(--duration-normal) var(--ease-luxury);
+  }
+
+  .header.is-scrolled {
+    color: var(--fc-charcoal);
+  }
+
+  .header.is-scrolled::before {
+    opacity: 1;
+  }
+
+  .header.is-hidden {
+    transform: translate3d(0, -100%, 0);
+  }
+
+  .header.is-open {
+    color: var(--fc-white);
+    transform: none;
+  }
+
+  .header.is-open::before {
+    opacity: 0;
+  }
+
+  .header__bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    height: var(--header-height);
+    transition: color var(--duration-normal) var(--ease-luxury);
+  }
+
+  .header__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .header__logo:active {
+    opacity: 0.7;
+  }
+
+  .header__logo :global(.header__logo-mono) {
+    display: none;
+  }
+
+  @media (max-width: 22.5rem) {
+    .header__logo :global(.header__logo-full) {
+      display: none;
+    }
+    .header__logo :global(.header__logo-mono) {
+      display: inline-flex;
+    }
+  }
+
+  /* Desktop nav */
+  .header__nav {
+    display: none;
+    margin-left: auto;
+  }
+
+  .header__nav ul {
+    display: flex;
+    gap: clamp(1.5rem, 2.6vw, 2.75rem);
+  }
+
+  .header__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .header__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.625rem;
+    height: 1px;
+    background: var(--fc-champagne);
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+    transition: transform 500ms var(--ease-luxury);
+  }
+
+  .header__link:hover::after,
+  .header__link:focus-visible::after,
+  .header__link[aria-current='true']::after,
+  .header__link[aria-current='page']::after {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+
+  .header__link:active {
+    opacity: 0.7;
+  }
+
+  .header__cta {
+    display: none;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0 var(--space-6);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color var(--duration-fast) var(--ease-luxury), border-color var(--duration-fast) var(--ease-luxury);
+  }
+
+  .header__cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fc-champagne);
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+    transition: transform 500ms var(--ease-luxury);
+  }
+
+  .header__cta:hover {
+    color: var(--fc-charcoal);
+    border-color: var(--fc-champagne);
+  }
+
+  .header__cta:hover::before {
+    transform: scaleY(1);
+  }
+
+  .header__cta:active {
+    transform: scale(0.98);
+  }
+
+  .header__cta :global(.header__cta-icon) {
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+
+  /* Mobile toggle */
+  .header__toggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding-left: var(--space-2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .header__toggle:active {
+    opacity: 0.7;
+  }
+
+  .header__toggle-lines {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 1.5rem;
+    height: 0.75rem;
+  }
+
+  /* Both lines share the vertical centre so the open state forms a true X */
+  .header__toggle-lines span {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transition: transform 500ms var(--ease-luxury);
+  }
+
+  .header__toggle-lines span:first-child {
+    transform: translate3d(0, -0.1875rem, 0);
+  }
+
+  .header__toggle-lines span:last-child {
+    transform: translate3d(0.3rem, 0.1875rem, 0) scaleX(0.6);
+  }
+
+  .header__toggle:hover .header__toggle-lines span:last-child {
+    transform: translate3d(0, 0.1875rem, 0) scaleX(1);
+  }
+
+  .header__toggle[aria-expanded='true'] .header__toggle-lines span:first-child {
+    transform: rotate(45deg);
+  }
+
+  .header__toggle[aria-expanded='true'] .header__toggle-lines span:last-child {
+    transform: rotate(-45deg);
+  }
+
+  @media (min-width: 64rem) {
+    .header__nav,
+    .header__cta {
+      display: flex;
+    }
+
+    .header__toggle {
+      display: none;
+    }
+  }
+
+  /* Full-screen mobile menu */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: var(--fc-charcoal);
+    color: var(--fc-white);
+    opacity: 0;
+    transition: opacity 600ms var(--ease-luxury);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .menu.is-open {
+    opacity: 1;
+  }
+
+  .menu__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-12);
+    min-height: 100%;
+    padding-top: calc(var(--header-height) + var(--space-12));
+    padding-bottom: max(var(--space-8), env(safe-area-inset-bottom));
+  }
+
+  .menu__list {
+    display: grid;
+  }
+
+  .menu__list li,
+  .menu__foot {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+    transition:
+      opacity 700ms var(--ease-luxury),
+      transform 900ms var(--ease-luxury);
+    transition-delay: calc(120ms + var(--i) * 70ms);
+  }
+
+  .menu.is-open .menu__list li,
+  .menu.is-open .menu__foot {
+    opacity: 1;
+    transform: none;
+  }
+
+  .menu__list li {
+    border-bottom: 1px solid var(--fc-line-light);
+  }
+
+  .menu__link {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    font-family: var(--font-display);
+    font-size: clamp(2.375rem, 11vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    transition: transform var(--duration-fast) var(--ease-luxury);
+  }
+
+  .menu__link:hover,
+  .menu__link:focus-visible {
+    transform: translateX(0.5rem);
+  }
+
+  .menu__link:active {
+    opacity: 0.7;
+  }
+
+  .menu__num {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--fc-champagne);
+    transform: translateY(-0.9em);
+  }
+
+  .menu__foot {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .menu__cta {
+    width: 100%;
+  }
+
+  .menu__meta {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--font-size-small);
+    color: var(--fc-sand-muted);
+  }
+</style>

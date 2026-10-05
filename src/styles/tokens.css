@@ -1,0 +1,79 @@
+/* Furkan Concierge design tokens — source of truth: BRAND_GUIDELINES.md */
+:root {
+  /* Brand colours */
+  --fc-charcoal: #171817;
+  --fc-ivory: #f4f0e8;
+  --fc-champagne: #c8a96b;
+  --fc-blue: #172a3a;
+  --fc-sand: #ddd3c3;
+  --fc-white: #fbfaf7;
+
+  /* Derived tones (tints of the core palette, not new colours) */
+  --fc-charcoal-raised: #1f201f;
+  --fc-blue-raised: #1d3346;
+  --fc-ink-muted: #57554f; /* secondary text on ivory — 6.6:1 */
+  --fc-sand-muted: #b9b0a2; /* tertiary text on charcoal — 8:1 */
+  --fc-line: rgb(23 24 23 / 0.14);
+  --fc-line-strong: rgb(23 24 23 / 0.32);
+  --fc-line-light: rgb(251 250 247 / 0.16);
+  --fc-line-light-strong: rgb(251 250 247 / 0.36);
+
+  /* Functional colours */
+  --fc-success: #315e4a;
+  --fc-warning: #8a6427;
+  --fc-error: #8a3e3e;
+  --fc-info: #365e78;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  --font-size-display: clamp(2.875rem, 10.4vw, 8rem);
+  --font-size-h1: clamp(3rem, 6vw, 6.5rem);
+  --font-size-h2: clamp(2.375rem, 5.2vw, 4.75rem);
+  --font-size-h3: clamp(1.625rem, 2.5vw, 2.5rem);
+  --font-size-statement: clamp(2rem, 4.2vw, 4rem);
+  --font-size-body-lg: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-label: 0.75rem;
+
+  /* Layout */
+  --content-width: 87.5rem;
+  --page-gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --section-space: clamp(5.5rem, 10vw, 11.25rem);
+  --header-height: 4.5rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Shape and elevation */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --border-subtle: 1px solid var(--fc-line);
+  --shadow-soft: 0 20px 60px rgb(23 24 23 / 0.08);
+  --shadow-float: 0 1px 2px rgb(23 24 23 / 0.06), 0 12px 32px rgb(23 24 23 / 0.12);
+
+  /* Motion */
+  --duration-instant: 160ms;
+  --duration-fast: 300ms;
+  --duration-normal: 600ms;
+  --duration-slow: 1000ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 5.5rem;
+  }
+}

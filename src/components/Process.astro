@@ -1,0 +1,187 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import sand from '@/assets/images/gallery-sand.jpg';
+import { whatsappLink } from '@/config/site';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'tr' } = Astro.props;
+const t = useTranslations(locale);
+---
+<section class="process section grain" id="nasil-calisir" aria-labelledby="process-title">
+  <div class="container process__grid">
+    <figure class="process__media media graded" data-reveal="clip">
+      <div class="process__parallax" data-parallax="-0.06">
+        <Picture
+          src={sand}
+          alt={t.process.imageAlt}
+          widths={[480, 720, 960, 1200]}
+          sizes="(min-width: 64rem) 36vw, 100vw"
+          formats={['avif', 'webp']}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </figure>
+
+    <div class="process__content">
+      <p class="label process__label" data-reveal="fade">{t.process.label}</p>
+      <p class="process__quote" data-reveal style="--d:1">“{t.process.quote}”</p>
+      <h2 class="h2 process__title" id="process-title" data-reveal="lines" style="--d:2">
+        {t.process.title.map((line, i) => (
+          <span class="line" style={`--i:${i}`}><span>{line}</span></span>
+        ))}
+      </h2>
+
+      <ol class="steps" role="list">
+        {t.process.steps.map((step, i) => (
+          <li class="step">
+            <span class="step__rule" data-reveal="rule" style={`--d:${i * 2}`} aria-hidden="true"></span>
+            <div class="step__body" data-reveal style={`--d:${i * 2 + 1}`}>
+              <span class="step__num" aria-hidden="true">0{i + 1}</span>
+              <div>
+                <h3 class="step__title">{step.title}</h3>
+                <p class="step__text">{step.body}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <a class="btn btn--light process__cta" href={whatsappLink(t.cta.whatsappMessage)} target="_blank" rel="noopener" data-reveal>
+        <Icon name="whatsapp" class="btn__icon" />
+        <span>{t.process.cta}</span>
+        <span class="btn__arrow" aria-hidden="true">→</span>
+        <span class="visually-hidden">{t.a11y.newTab}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    background: var(--fc-blue);
+    color: var(--fc-white);
+  }
+
+  .process__grid {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+
+  .process__media {
+    aspect-ratio: 4 / 5;
+    background: var(--fc-blue-raised);
+  }
+
+  .process__parallax {
+    position: absolute;
+    inset: -6% 0;
+  }
+
+  .process__media :global(picture),
+  .process__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .process__label {
+    color: var(--fc-sand);
+  }
+
+  .process__quote {
+    margin-top: var(--space-8);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    line-height: 1.3;
+    color: var(--fc-champagne);
+  }
+
+  .process__title {
+    margin-top: var(--space-4);
+  }
+
+  .steps {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+  }
+
+  .step {
+    position: relative;
+    padding-block: var(--space-8);
+  }
+
+  .step__rule {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--fc-line-light-strong);
+  }
+
+  .step__body {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .step__num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--fc-champagne);
+    padding-top: 0.6rem;
+  }
+
+  .step__title {
+    font-size: clamp(1.625rem, 2.2vw, 2.125rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .step__text {
+    margin-top: var(--space-3);
+    color: var(--fc-sand);
+    font-size: 0.9375rem;
+    max-width: 48ch;
+  }
+
+  .process__cta {
+    margin-top: var(--space-8);
+  }
+
+  @media (max-width: 29.99rem) {
+    .process__cta {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .process__media {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .process__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-8);
+      align-items: center;
+    }
+
+    .process__media {
+      grid-column: 1 / 6;
+      aspect-ratio: 3 / 4;
+    }
+
+    .process__content {
+      grid-column: 7 / 13;
+    }
+  }
+</style>

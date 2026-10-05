@@ -1,0 +1,100 @@
+---
+import '@/styles/global.css';
+import { getImage } from 'astro:assets';
+import { site, whatsappLink } from '@/config/site';
+import { services } from '@/data/services';
+import type { Locale } from '@/i18n';
+import { useTranslations } from '@/i18n';
+import ogSource from '@/assets/images/hero-positano.jpg';
+
+interface Props {
+  locale?: Locale;
+  title?: string;
+  description?: string;
+}
+const { locale = 'tr' } = Astro.props;
+const t = useTranslations(locale);
+const title = Astro.props.title ?? t.meta.title;
+const description = Astro.props.description ?? t.meta.description;
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = await getImage({ src: ogSource, width: 1200, height: 630, format: 'jpg', quality: 80, fit: 'cover', position: 'center' });
+const ogUrl = new URL(og.src, site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: site.name,
+  url: site.url,
+  image: ogUrl,
+  description: t.meta.description,
+  telephone: `+${site.contact.whatsappNumber}`,
+  areaServed: [{ '@type': 'City', name: 'Dubai' }, 'Worldwide'],
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.countryCode },
+  knowsLanguage: ['tr', 'en', 'es'],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    url: whatsappLink(),
+    availableLanguage: ['Turkish', 'English', 'Spanish'],
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Hizmetler',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.copy[locale].title, description: s.copy[locale].description },
+    })),
+  },
+  ...(site.social.instagram ? { sameAs: [site.social.instagram] } : {}),
+};
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="tr" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <meta name="theme-color" content="#171817" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap"
+    />
+
+    <script is:inline>
+      // Enable reveal styles only when JS runs; fail open if the motion script never loads.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        if (!window.__fcMotion) document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+      }, 2500);
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.a11y.skip}</a>
+    <slot />
+    <script>
+      import '@/scripts/motion';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,171 @@
+---
+import { Picture } from 'astro:assets';
+import aerial from '@/assets/images/dubai-aerial.jpg';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'tr' } = Astro.props;
+const t = useTranslations(locale);
+---
+<section class="global section grain" aria-labelledby="global-title">
+  <div class="container global__grid">
+    <div class="global__content">
+      <p class="label global__label" data-reveal="fade">{t.global.label}</p>
+      <h2 class="h2 global__title" id="global-title" data-reveal="lines" style="--d:1">
+        {t.global.title.map((line, i) => (
+          <span class="line" style={`--i:${i}`}><span>{i === 1 ? <em>{line}</em> : line}</span></span>
+        ))}
+      </h2>
+      <p class="lead global__body" data-reveal style="--d:3">{t.global.body}</p>
+
+      <div class="global__cols">
+        {t.global.columns.map((col, i) => (
+          <div class="global__col" data-reveal style={`--d:${i + 4}`}>
+            <h3 class="global__col-title">{col.title}</h3>
+            <p>{col.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <figure class="global__media" >
+      <div class="media graded global__frame" data-reveal="clip">
+        <div class="global__parallax" data-parallax="-0.08">
+          <Picture
+            src={aerial}
+            alt={t.global.imageAlt}
+            widths={[480, 720, 960, 1400]}
+            sizes="(min-width: 64rem) 40vw, 100vw"
+            formats={['avif', 'webp']}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <figcaption class="global__caption" data-reveal="fade" style="--d:2">
+        <span>Dubai</span>
+        <span>25°12′ K · 55°16′ D</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .global {
+    background: var(--fc-charcoal);
+    color: var(--fc-white);
+  }
+
+  .global__grid {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+
+  .global__label {
+    color: var(--fc-sand);
+  }
+
+  .global__title {
+    margin-top: var(--space-6);
+  }
+
+  .global__title em {
+    font-style: italic;
+    color: var(--fc-champagne);
+  }
+
+  .global__body {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    color: var(--fc-sand);
+    max-width: 40ch;
+  }
+
+  .global__cols {
+    display: grid;
+    gap: var(--space-8);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .global__col {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--fc-line-light-strong);
+  }
+
+  .global__col-title {
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  .global__col p {
+    margin-top: var(--space-3);
+    font-size: 0.9375rem;
+    color: var(--fc-sand-muted);
+  }
+
+  .global__media {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .global__frame {
+    aspect-ratio: 4 / 5;
+    background: var(--fc-charcoal-raised);
+  }
+
+  .global__parallax {
+    position: absolute;
+    inset: -6% 0;
+  }
+
+  .global__frame :global(picture),
+  .global__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .global__caption {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fc-sand-muted);
+  }
+
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .global__frame {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .global__cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .global__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-8);
+      align-items: center;
+    }
+
+    .global__content {
+      grid-column: 1 / 7;
+    }
+
+    .global__media {
+      grid-column: 8 / 13;
+    }
+
+    .global__frame {
+      aspect-ratio: 2 / 3;
+    }
+  }
+</style>

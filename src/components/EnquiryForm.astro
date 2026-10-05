@@ -1,0 +1,861 @@
+---
+/**
+ * Concierge enquiry form. There is no backend: submitting opens a prefilled
+ * WhatsApp chat (wa.me) or, when site.contact.email is set, a prefilled email (mailto:).
+ * Behaviour lives in src/scripts/enquiry.ts.
+ */
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '@/config/site';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'tr' } = Astro.props;
+const t = useTranslations(locale);
+const e = t.enquiry;
+const f = e.form;
+const email = site.contact.email;
+const privacyUrl = site.legal.privacyPolicyUrl;
+
+// Copy the client script needs (messages, errors, labels) — no contact data, that comes from site.ts.
+const clientCopy = {
+  errors: e.errors,
+  status: e.status,
+  message: e.message,
+  services: { placeholder: f.services.placeholder, selected: f.services.selected, remove: f.services.remove, other: f.services.other },
+  preference: f.preference,
+};
+---
+<form class="eform" id="talep-formu" aria-labelledby="eform-title" data-enquiry>
+  <script type="application/json" data-enquiry-copy set:html={JSON.stringify(clientCopy)} />
+
+  <div class="eform__head">
+    <h2 class="eform__title" id="eform-title">{f.title}</h2>
+    <p class="eform__note"><span class="req" aria-hidden="true">*</span> {f.requiredNote}</p>
+  </div>
+
+  <fieldset class="eform__group">
+    <legend class="eform__legend"><span class="eform__num" aria-hidden="true">01</span>{f.groups.trip}</legend>
+    <div class="eform__grid">
+      <div class="field field--full" data-field>
+        <label class="field__label" for="f-destination">{f.destination.label} <span class="req" aria-hidden="true">*</span></label>
+        <input class="field__control" id="f-destination" name="destination" type="text" autocomplete="off" required
+          maxlength="120" placeholder={f.destination.placeholder} aria-describedby="err-destination" />
+        <p class="field__error" id="err-destination" hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+      </div>
+
+      <fieldset class="field field--dates" data-field>
+        <legend class="field__label">{f.dates.label} <span class="req" aria-hidden="true">*</span></legend>
+        <div class="dates">
+          <div class="dates__item">
+            <label class="field__sublabel" for="f-start">{f.dates.start}</label>
+            <input class="field__control" id="f-start" name="start" type="date" required aria-describedby="err-start" data-date-start />
+            <p class="field__error" id="err-start" hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+          </div>
+          <div class="dates__item">
+            <label class="field__sublabel" for="f-end">{f.dates.end} <span class="field__optional">· {f.optional}</span></label>
+            <input class="field__control" id="f-end" name="end" type="date" aria-describedby="err-end" data-date-end />
+            <p class="field__error" id="err-end" hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="field field--guests" data-field>
+        <label class="field__label" for="f-guests">{f.guests.label} <span class="req" aria-hidden="true">*</span></label>
+        <input class="field__control" id="f-guests" name="guests" type="number" inputmode="numeric" min="1" step="1" value="2" required
+          aria-describedby="err-guests" />
+        <p class="field__error" id="err-guests" hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+      </div>
+
+      <div class="field field--services ms" data-field data-ms>
+        <span class="field__label" id="services-label">{f.services.label} <span class="req" aria-hidden="true">*</span></span>
+        <div class="ms__box">
+        <button class="field__control ms__trigger" id="services-trigger" type="button" aria-expanded="false"
+          aria-controls="services-panel" aria-labelledby="services-label services-value" aria-describedby="err-services" data-ms-trigger>
+          <span class="ms__value is-placeholder" id="services-value" data-ms-value>{f.services.placeholder}</span>
+          <Icon name="chevron-down" class="ms__chevron" />
+        </button>
+        <div class="ms__panel" id="services-panel" role="group" aria-labelledby="services-label" data-ms-panel>
+          <ul class="ms__list" role="list">
+            {f.services.options.map((option, i) => (
+              <li>
+                <label class="ms__option" for={`svc-${i}`}>
+                  <input class="check" type="checkbox" id={`svc-${i}`} name="services" value={option} data-ms-option />
+                  <span>{option}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <div class="ms__foot">
+            <button class="ms__done" type="button" data-ms-done>{f.services.done}</button>
+          </div>
+        </div>
+        </div>
+        <ul class="ms__chips" role="list" aria-label={e.message.services} data-ms-chips></ul>
+        <template data-ms-chip>
+          <li>
+            <button class="ms__chip" type="button"><span class="ms__chip-text"></span><Icon name="close" class="ms__chip-icon" /></button>
+          </li>
+        </template>
+        <p class="field__error" id="err-services" hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+      </div>
+
+      <div class="field field--full" data-field data-other hidden>
+        <label class="field__label" for="f-other">{f.other.label} <span class="req" aria-hidden="true">*</span></label>
+        <input class="field__control" id="f-other" name="other" type="text" maxlength="200" autocomplete="off" aria-describedby="err-other" />
+        <p class="field__error" id="err-other" hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+      </div>
+
+      <div class="field field--full" data-field>
+        <label class="field__label" for="f-details">{f.details.label} <span class="field__optional">· {f.optional}</span></label>
+        <textarea class="field__control field__control--area" id="f-details" name="details" rows="5" maxlength="1000"
+          placeholder={f.details.placeholder} aria-describedby="details-counter" data-counter-source></textarea>
+        <p class="field__counter" id="details-counter"><span data-counter>0</span> / 1000 {f.details.counterSuffix}</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="eform__group">
+    <legend class="eform__legend"><span class="eform__num" aria-hidden="true">02</span>{f.groups.contact}</legend>
+    <div class="eform__grid">
+      <div class="field field--full" data-field>
+        <label class="field__label" for="f-name">{f.name.label} <span class="req" aria-hidden="true">*</span></label>
+        <input class="field__control" id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="err-name" />
+        <p class="field__error" id="err-name" hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+      </div>
+
+      <div class="field field--half" data-field>
+        <label class="field__label" for="f-phone">{f.phone.label} <span class="req" aria-hidden="true">*</span></label>
+        <input class="field__control" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required
+          placeholder={f.phone.placeholder} aria-describedby="phone-hint err-phone" />
+        <p class="field__hint" id="phone-hint">{f.phone.hint}</p>
+        <p class="field__error" id="err-phone" hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+      </div>
+
+      <div class="field field--half" data-field>
+        <label class="field__label" for="f-email">{f.email.label} <span class="req" aria-hidden="true">*</span></label>
+        <input class="field__control" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required
+          aria-describedby="err-email" />
+        <p class="field__error" id="err-email" hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+      </div>
+
+      <fieldset class="field field--full">
+        <legend class="field__label">{f.preference.label}</legend>
+        <div class="choices">
+          <label class="choice">
+            <input class="radio" type="radio" name="preference" value="whatsapp" checked />
+            <span>{f.preference.whatsapp}</span>
+          </label>
+          <label class="choice">
+            <input class="radio" type="radio" name="preference" value="email" />
+            <span>{f.preference.email}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field field--full" data-field>
+        <div class="consent">
+          <input class="check" type="checkbox" id="f-consent" name="consent" required aria-describedby="err-consent" />
+          <label class="consent__text" for="f-consent">
+            {f.consent.before}{privacyUrl ? <a class="consent__link" href={privacyUrl}>{f.consent.link}</a> : f.consent.link}{f.consent.after}
+            <span class="req" aria-hidden="true">*</span>
+          </label>
+        </div>
+        <p class="field__error" id="err-consent" hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="eform__footer">
+    <p class="eform__summary" role="alert" data-summary hidden><Icon name="alert" class="field__error-icon" /><span></span></p>
+
+    <div class="eform__actions">
+      <button class="btn btn--champagne eform__btn" type="button" value="whatsapp" data-submit>
+        <Icon name="whatsapp" class="btn__icon" />
+        <span>{f.submitWhatsapp}</span>
+        <span class="btn__arrow" aria-hidden="true">→</span>
+        <span class="visually-hidden">{t.a11y.newTab}</span>
+      </button>
+      {email && (
+        <button class="btn btn--ghost eform__btn" type="button" value="email" data-submit>
+          <Icon name="mail" class="btn__icon" />
+          <span>{f.submitEmail}</span>
+        </button>
+      )}
+    </div>
+
+    <p class="eform__status" role="status" data-status></p>
+    <p class="eform__after">{f.afterSubmit}</p>
+
+    <noscript>
+      <style is:inline>.eform__actions, .eform__after { display: none !important; }</style>
+      <p class="eform__noscript">
+        {f.noscript} <a href={whatsappLink(t.cta.whatsappMessage)} target="_blank" rel="noopener">WhatsApp · {site.contact.whatsappDisplay}</a>
+      </p>
+    </noscript>
+  </div>
+</form>
+
+<script>
+  import '@/scripts/enquiry';
+</script>
+
+<style>
+  .eform {
+    background: var(--fc-white);
+    border: 1px solid var(--fc-sand);
+    border-radius: var(--radius-md);
+    padding: var(--space-8) var(--space-6);
+    box-shadow: 0 1px 2px rgb(23 24 23 / 0.03), 0 24px 64px -24px rgb(23 24 23 / 0.1);
+  }
+
+  /* Inside the form, a dark ring reads on light surfaces better than Champagne alone. */
+  .eform :focus-visible {
+    outline: 2px solid var(--fc-charcoal);
+    outline-offset: 3px;
+  }
+
+  .eform__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--fc-sand);
+  }
+
+  .eform__title {
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .eform__note {
+    font-size: var(--font-size-small);
+    color: var(--fc-ink-muted);
+  }
+
+  .req {
+    color: var(--fc-error);
+    font-weight: 600;
+  }
+
+  .eform__group {
+    margin: 0;
+    padding: var(--space-8) 0 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .eform__group + .eform__group {
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--fc-sand);
+  }
+
+  .eform__legend {
+    float: left; /* lets the legend sit inside the fieldset's padding box */
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    padding: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .eform__legend + * {
+    clear: both;
+  }
+
+  .eform__num {
+    font-family: var(--font-body);
+    font-size: var(--font-size-label);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--fc-warning);
+  }
+
+  .eform__grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  /* ───────── Fields ───────── */
+  .field {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .field[hidden] {
+    display: none;
+  }
+
+  .field__label {
+    float: left;
+    width: 100%;
+    padding: 0;
+    font-size: var(--font-size-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .field__label + * {
+    clear: both;
+  }
+
+  .field__sublabel {
+    font-size: var(--font-size-small);
+    font-weight: 500;
+    color: var(--fc-ink-muted);
+  }
+
+  .field__optional {
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--fc-ink-muted);
+  }
+
+  .field__control {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0 var(--space-4);
+    border: 1px solid rgb(23 24 23 / 0.42);
+    border-radius: var(--radius-md);
+    background: var(--fc-white);
+    color: var(--fc-charcoal);
+    font-size: 1rem; /* 16px keeps iOS from zooming on focus */
+    line-height: 1.4;
+    appearance: none;
+    transition: border-color var(--duration-fast) var(--ease-luxury);
+  }
+
+  .field__control::placeholder {
+    color: #6f6c66; /* 4.9:1 on Soft White */
+    opacity: 1;
+  }
+
+  .field__control:hover {
+    border-color: var(--fc-charcoal);
+  }
+
+  .eform .field__control:focus-visible,
+  .eform .field__control:focus {
+    outline: none;
+    border-color: var(--fc-charcoal);
+    box-shadow: 0 0 0 1px var(--fc-charcoal), 0 0 0 5px rgb(200 169 107 / 0.45);
+  }
+
+  .field__control--area {
+    min-height: 9rem;
+    padding-block: var(--space-4);
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .field__control[type='date'] {
+    display: flex;
+    align-items: center;
+    padding-right: var(--space-3);
+  }
+
+  .field__control[type='date']::-webkit-date-and-time-value {
+    text-align: left;
+  }
+
+  .field__control[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+
+  .field__control[type='number'] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .field__control[aria-invalid='true'] {
+    border-color: var(--fc-error);
+    box-shadow: inset 0 0 0 1px var(--fc-error);
+  }
+
+  .field__hint,
+  .field__counter {
+    font-size: 0.8125rem;
+    color: var(--fc-ink-muted);
+  }
+
+  .field__counter {
+    justify-self: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .field__counter.is-near {
+    color: var(--fc-warning);
+    font-weight: 600;
+  }
+
+  .field__error,
+  .eform__summary {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--font-size-small);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--fc-error);
+  }
+
+  .field__error[hidden],
+  .eform__summary[hidden] {
+    display: none;
+  }
+
+  .field__error :global(.field__error-icon),
+  .eform__summary :global(.field__error-icon) {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.05rem;
+  }
+
+  /* Dates */
+  .dates {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .dates__item {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    min-width: 0;
+  }
+
+  @media (min-width: 30rem) {
+    .dates {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ───────── Multi-select ───────── */
+  .ms__box {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .ms__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ms__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ms__value.is-placeholder {
+    color: #6f6c66;
+  }
+
+  .ms__trigger :global(.ms__chevron) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform var(--duration-fast) var(--ease-luxury);
+  }
+
+  .ms.is-open .ms__trigger :global(.ms__chevron) {
+    transform: rotate(180deg);
+  }
+
+  /* Without JS the options stay visible as a plain checkbox list. */
+  .ms__panel {
+    border: 1px solid var(--fc-sand);
+    border-radius: var(--radius-md);
+    background: var(--fc-white);
+  }
+
+  :global(html.js) .ms__trigger {
+    display: flex;
+  }
+
+  :global(html:not(.js)) .ms__trigger,
+  :global(html:not(.js)) .ms__foot {
+    display: none;
+  }
+
+  :global(html.js) .ms__panel {
+    display: none;
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    top: calc(100% + var(--space-2));
+    box-shadow: var(--shadow-soft), 0 2px 6px rgb(23 24 23 / 0.06);
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--duration-fast) var(--ease-luxury),
+      transform var(--duration-fast) var(--ease-luxury),
+      display var(--duration-fast) allow-discrete;
+  }
+
+  :global(html.js) .ms.is-open .ms__panel {
+    display: block;
+  }
+
+  @starting-style {
+    :global(html.js) .ms.is-open .ms__panel {
+      opacity: 0;
+      transform: translate3d(0, -0.5rem, 0);
+    }
+  }
+
+  .ms__list {
+    max-height: min(22rem, 55vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-2);
+  }
+
+  .ms__option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+
+  .ms__option:hover {
+    background: var(--fc-ivory);
+  }
+
+  .ms__option:has(:checked) {
+    font-weight: 600;
+  }
+
+  .ms__foot {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--space-2);
+    border-top: 1px solid var(--fc-sand);
+  }
+
+  .ms__done {
+    min-height: 2.75rem;
+    padding: 0 var(--space-6);
+    border-radius: var(--radius-sm);
+    background: var(--fc-charcoal);
+    color: var(--fc-white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: transform var(--duration-instant) var(--ease-standard);
+  }
+
+  .ms__done:hover {
+    background: var(--fc-blue);
+  }
+
+  .ms__done:active {
+    transform: scale(0.97);
+  }
+
+  .ms__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .ms__chips:empty {
+    display: none;
+  }
+
+  .ms__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.25rem;
+    padding: 0 var(--space-2) 0 var(--space-3);
+    border: 1px solid var(--fc-sand);
+    border-radius: 999px;
+    background: var(--fc-ivory);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: left;
+    transition:
+      border-color var(--duration-fast) var(--ease-luxury),
+      transform var(--duration-instant) var(--ease-standard);
+  }
+
+  .ms__chip:hover {
+    border-color: var(--fc-charcoal);
+  }
+
+  .ms__chip:active {
+    transform: scale(0.97);
+  }
+
+  .ms__chip :global(.ms__chip-icon) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--fc-ink-muted);
+  }
+
+  /* ───────── Checkbox & radio ───────── */
+  .check,
+  .radio {
+    flex: none;
+    display: grid;
+    place-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    border: 1.5px solid rgb(23 24 23 / 0.55);
+    background: var(--fc-white);
+    appearance: none;
+    cursor: pointer;
+    transition: border-color var(--duration-instant) var(--ease-standard);
+  }
+
+  .check {
+    border-radius: var(--radius-sm);
+  }
+
+  .radio {
+    border-radius: 50%;
+  }
+
+  .check::after {
+    content: '';
+    width: 0.65rem;
+    height: 0.375rem;
+    margin-top: -0.15rem;
+    border-left: 2px solid var(--fc-white);
+    border-bottom: 2px solid var(--fc-white);
+    transform: rotate(-45deg) scale(0);
+    transition: transform var(--duration-instant) var(--ease-luxury);
+  }
+
+  .radio::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--fc-white);
+    transform: scale(0);
+    transition: transform var(--duration-instant) var(--ease-luxury);
+  }
+
+  .check:checked,
+  .radio:checked {
+    background: var(--fc-charcoal);
+    border-color: var(--fc-charcoal);
+  }
+
+  .check:checked::after {
+    transform: rotate(-45deg) scale(1);
+  }
+
+  .radio:checked::after {
+    transform: scale(1);
+  }
+
+  .check:hover,
+  .radio:hover {
+    border-color: var(--fc-charcoal);
+  }
+
+  .check[aria-invalid='true'] {
+    border-color: var(--fc-error);
+    box-shadow: 0 0 0 1px var(--fc-error);
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 3.5rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--fc-sand);
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-luxury);
+  }
+
+  .choice:hover {
+    border-color: var(--fc-charcoal);
+  }
+
+  .choice:has(:checked) {
+    border-color: var(--fc-charcoal);
+    background: var(--fc-ivory);
+  }
+
+  .choice:active {
+    transform: scale(0.99);
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .consent .check {
+    margin-top: 0.15rem;
+  }
+
+  .consent__text {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    cursor: pointer;
+  }
+
+  .consent__link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .consent__link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .consent__link:active {
+    opacity: 0.7;
+  }
+
+  /* ───────── Footer & actions ───────── */
+  .eform__footer {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--fc-sand);
+  }
+
+  .eform__summary {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid rgb(138 62 62 / 0.35);
+    border-left-width: 3px;
+    border-radius: var(--radius-md);
+    background: rgb(138 62 62 / 0.05);
+  }
+
+  .eform__actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .eform__btn {
+    width: 100%;
+    min-height: 3.5rem;
+  }
+
+  .eform__status:empty {
+    display: none;
+  }
+
+  .eform__status {
+    padding: var(--space-3) var(--space-4);
+    border-left: 3px solid var(--fc-success);
+    background: rgb(49 94 74 / 0.06);
+    font-size: var(--font-size-small);
+    font-weight: 500;
+    color: var(--fc-success);
+  }
+
+  .eform__after,
+  .eform__noscript {
+    font-size: 0.8125rem;
+    color: var(--fc-ink-muted);
+  }
+
+  .eform__noscript a {
+    text-decoration: underline;
+    font-weight: 600;
+    color: var(--fc-charcoal);
+  }
+
+  @media (min-width: 40rem) {
+    .eform {
+      padding: var(--space-12);
+    }
+
+    .eform__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: var(--space-6);
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .field--dates {
+      grid-column: 1 / -1;
+    }
+
+    .field--guests {
+      grid-column: span 2;
+    }
+
+    .field--services {
+      grid-column: span 4;
+    }
+
+    .field--half {
+      grid-column: span 3;
+    }
+
+    .eform__actions {
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    }
+  }
+
+  /* Under 40rem every field is full width. */
+  @media (max-width: 39.99rem) {
+    .eform__grid > * {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .eform {
+      padding: var(--space-12) clamp(2.5rem, 4vw, 4rem);
+    }
+  }
+</style>

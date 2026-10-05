@@ -1,0 +1,107 @@
+---
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'tr' } = Astro.props;
+const t = useTranslations(locale);
+const { hero } = t.enquiry;
+const last = hero.titleLines.length - 1;
+---
+<section class="ehero grain" id="top" aria-labelledby="ehero-title">
+  <div class="container ehero__inner">
+    <p class="label ehero__eyebrow" data-reveal="fade" style="--d:1">{hero.eyebrow}</p>
+    <h1 class="ehero__title" id="ehero-title" data-reveal="lines" style="--d:2">
+      {hero.titleLines.map((line, i) => (
+        <span class="line" style={`--i:${i}`}>
+          <span>
+            {i === last && line.endsWith(hero.accent) ? (
+              <>{line.slice(0, -hero.accent.length)}<em>{hero.accent}</em></>
+            ) : (
+              line
+            )}
+          </span>
+        </span>
+      ))}
+    </h1>
+    <div class="ehero__aside" data-reveal style="--d:5">
+      <span class="ehero__rule" aria-hidden="true"></span>
+      <p class="ehero__lead">{hero.lead}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ehero {
+    background:
+      radial-gradient(70% 90% at 100% 0%, rgb(23 42 58 / 0.55), transparent 70%),
+      var(--fc-charcoal);
+    color: var(--fc-white);
+    padding-top: calc(var(--header-height) + clamp(3.5rem, 9vw, 8.5rem));
+    padding-bottom: clamp(3.5rem, 8vw, 7.5rem);
+  }
+
+  .ehero__inner {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .ehero__eyebrow {
+    color: var(--fc-sand);
+  }
+
+  .ehero__title {
+    font-size: clamp(2.625rem, 5.4vw, 5.75rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+
+  .ehero__title em {
+    font-style: italic;
+    color: var(--fc-champagne);
+  }
+
+  .ehero__aside {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .ehero__rule {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--fc-champagne);
+  }
+
+  .ehero__lead {
+    max-width: 46ch;
+    font-size: var(--font-size-body-lg);
+    line-height: 1.65;
+    color: var(--fc-sand);
+  }
+
+  @media (min-width: 64rem) {
+    .ehero__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-8);
+      row-gap: var(--space-12);
+      align-items: end;
+    }
+
+    .ehero__eyebrow,
+    .ehero__title {
+      grid-column: 1 / 9;
+    }
+
+    .ehero__title :global(.line) {
+      white-space: nowrap;
+    }
+
+    .ehero__aside {
+      grid-column: 9 / 13;
+      padding-bottom: 0.6rem;
+    }
+  }
+</style>

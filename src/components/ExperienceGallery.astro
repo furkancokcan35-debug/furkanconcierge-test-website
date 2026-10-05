@@ -1,0 +1,232 @@
+---
+import { Picture } from 'astro:assets';
+import { gallery } from '@/data/gallery';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'tr' } = Astro.props;
+const t = useTranslations(locale);
+
+const sizes: Record<string, string> = {
+  a: '(min-width: 64rem) 50vw, 100vw',
+  b: '(min-width: 64rem) 34vw, 75vw',
+  c: '(min-width: 64rem) 58vw, 100vw',
+  d: '(min-width: 64rem) 34vw, 75vw',
+  e: '(min-width: 64rem) 42vw, 100vw',
+};
+const parallax: Record<string, string | undefined> = { a: '-0.05', c: '0.04', d: '-0.07', e: '0.05' };
+---
+<section class="gallery section" aria-labelledby="gallery-title">
+  <div class="container gallery__grid">
+    <header class="gallery__head">
+      <p class="label" data-reveal="fade">{t.gallery.label}</p>
+      <h2 class="statement gallery__title" id="gallery-title" data-reveal="lines" style="--d:1">
+        {t.gallery.title.map((line, i) => (
+          <span class="line" style={`--i:${i}`}><span>{i === 1 ? <em>{line}</em> : line}</span></span>
+        ))}
+      </h2>
+      <p class="lead muted gallery__body" data-reveal style="--d:3">{t.gallery.body}</p>
+    </header>
+
+    {gallery.map((item, i) => {
+      const c = item.copy[locale];
+      return (
+        <figure class={`shot shot--${item.slot}`}>
+          <div class="shot__media media graded tone" data-reveal="clip" style={`--d:${i % 2}`}>
+            <div class="shot__parallax" data-parallax={parallax[item.slot]}>
+              <Picture
+                src={item.image}
+                alt={c.alt}
+                widths={[400, 640, 960, 1400]}
+                sizes={sizes[item.slot]}
+                formats={['avif', 'webp']}
+                loading="lazy"
+                decoding="async"
+                style={`object-position:${item.focus ?? '50% 50%'}`}
+              />
+            </div>
+          </div>
+          <figcaption class="shot__caption" data-reveal="fade" style={`--d:${(i % 2) + 2}`}>
+            <span>0{i + 1}</span>
+            <span>{c.caption}</span>
+          </figcaption>
+        </figure>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .gallery {
+    background: var(--fc-white);
+  }
+
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-12) var(--space-4);
+  }
+
+  .gallery__head {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .gallery__title em {
+    font-style: italic;
+  }
+
+  .gallery__body {
+    max-width: 40ch;
+  }
+
+  .shot {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .shot__media {
+    aspect-ratio: var(--ratio, 4 / 5);
+  }
+
+  .shot__parallax {
+    position: absolute;
+    inset: -5% 0;
+  }
+
+  /* Wide frame travels further relative to its height, so give it more bleed */
+  .shot--e .shot__parallax {
+    inset: -10% 0;
+  }
+
+  .shot__media :global(picture),
+  .shot__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .shot__caption {
+    display: flex;
+    gap: var(--space-3);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fc-ink-muted);
+  }
+
+  .shot__caption span:first-child {
+    color: var(--fc-charcoal);
+  }
+
+  /* Mobile composition */
+  .shot--a {
+    grid-column: 1 / -1;
+    --ratio: 4 / 3;
+  }
+
+  .shot--b {
+    grid-column: 1 / 4;
+    --ratio: 4 / 5;
+  }
+
+  .shot--c {
+    grid-column: 1 / -1;
+    --ratio: 3 / 2;
+  }
+
+  .shot--d {
+    grid-column: 2 / 5;
+    --ratio: 4 / 5;
+  }
+
+  .shot--e {
+    grid-column: 1 / -1;
+    --ratio: 3 / 2;
+  }
+
+  @media (min-width: 48rem) {
+    .gallery__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-16) var(--space-6);
+    }
+
+    .shot--a {
+      grid-column: 2 / 7;
+    }
+
+    .shot--b {
+      grid-column: 1 / 4;
+    }
+
+    .shot--c {
+      grid-column: 4 / 7;
+      --ratio: 4 / 5;
+      margin-top: var(--space-24);
+    }
+
+    .shot--d {
+      grid-column: 4 / 7;
+      margin-top: var(--space-16);
+    }
+
+    .shot--e {
+      grid-column: 1 / 4;
+      --ratio: 4 / 5;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .gallery__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-24) var(--space-8);
+    }
+
+    .gallery__head {
+      grid-column: 1 / 6;
+      grid-row: 1;
+      align-self: end;
+    }
+
+    .shot--a {
+      grid-column: 7 / 13;
+      grid-row: 1;
+      --ratio: 4 / 3;
+    }
+
+    .shot--b {
+      grid-column: 1 / 5;
+      --ratio: 4 / 5;
+    }
+
+    .shot--c {
+      grid-column: 6 / 13;
+      --ratio: 3 / 2;
+      margin-top: var(--space-32);
+    }
+
+    .shot--d {
+      grid-column: 8 / 12;
+      --ratio: 4 / 5;
+      margin-top: calc(-1 * var(--space-12));
+    }
+
+    /* Safari sits beside the surf shot, a step lower for rhythm */
+    .shot--e {
+      grid-column: 2 / 8;
+      grid-row: 3;
+      --ratio: 3 / 2;
+      align-self: start;
+      margin-top: var(--space-8);
+    }
+
+    .shot--d {
+      grid-row: 3;
+    }
+  }
+</style>

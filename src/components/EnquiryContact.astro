@@ -1,0 +1,178 @@
+---
+/** Right-hand column on /talep: direct contact details (from site.ts only) and the three-step process. */
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '@/config/site';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'tr' } = Astro.props;
+const t = useTranslations(locale);
+const c = t.enquiry.contact;
+---
+<aside class="econtact" aria-labelledby="econtact-title">
+  <h2 class="visually-hidden" id="econtact-title">{c.title}</h2>
+
+  <dl class="econtact__list">
+    {site.contact.whatsappNumber && (
+      <div class="econtact__item">
+        <dt class="econtact__term">{c.whatsapp}</dt>
+        <dd>
+          <a class="link-arrow econtact__link" href={whatsappLink(t.cta.whatsappMessage)} target="_blank" rel="noopener">
+            <span>{c.whatsappLink}</span>
+            <Icon name="arrow" class="econtact__arrow" />
+            <span class="visually-hidden">{t.a11y.newTab}</span>
+          </a>
+          <p class="econtact__meta">{site.contact.whatsappDisplay}</p>
+        </dd>
+      </div>
+    )}
+    {site.contact.email && (
+      <div class="econtact__item">
+        <dt class="econtact__term">{c.email}</dt>
+        <dd>
+          <a class="link-arrow econtact__link econtact__link--email" href={`mailto:${site.contact.email}`}>
+            <span>{site.contact.email}</span>
+          </a>
+        </dd>
+      </div>
+    )}
+    <div class="econtact__item">
+      <dt class="econtact__term">{c.response}</dt>
+      <dd class="econtact__value">{c.responseValue}</dd>
+    </div>
+    <div class="econtact__item">
+      <dt class="econtact__term">{c.area}</dt>
+      <dd class="econtact__value">{c.areaValue}</dd>
+    </div>
+  </dl>
+
+  <section class="econtact__process grain" aria-labelledby="econtact-process">
+    <h3 class="econtact__process-title" id="econtact-process">{c.processTitle}</h3>
+    <ol class="econtact__steps" role="list">
+      {c.steps.map((step, i) => (
+        <li class="econtact__step">
+          <span class="econtact__num" aria-hidden="true">0{i + 1}</span>
+          <span>{step}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+</aside>
+
+<style>
+  .econtact {
+    display: grid;
+    gap: var(--space-12);
+    align-content: start;
+  }
+
+  .econtact__list {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--fc-sand);
+  }
+
+  .econtact__item {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--fc-sand);
+  }
+
+  .econtact__item dd {
+    margin: 0;
+  }
+
+  .econtact__term {
+    font-size: var(--font-size-label);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fc-ink-muted);
+  }
+
+  .econtact__value {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .econtact__link {
+    font-size: 0.875rem;
+    min-height: 2.75rem;
+  }
+
+  .econtact__link--email {
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 1rem;
+  }
+
+  .econtact__link :global(.econtact__arrow) {
+    width: 1.125rem;
+    height: 1.125rem;
+    transition: transform var(--duration-fast) var(--ease-luxury);
+  }
+
+  .econtact__link:hover :global(.econtact__arrow),
+  .econtact__link:focus-visible :global(.econtact__arrow) {
+    transform: translateX(4px);
+  }
+
+  .econtact__link:focus-visible {
+    outline-color: var(--fc-charcoal);
+  }
+
+  .econtact__meta {
+    font-size: var(--font-size-small);
+    color: var(--fc-ink-muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  .econtact__process {
+    padding: var(--space-8) var(--space-6);
+    border-radius: var(--radius-md);
+    background: var(--fc-blue);
+    color: var(--fc-white);
+  }
+
+  .econtact__process-title {
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .econtact__steps {
+    display: grid;
+    margin-top: var(--space-6);
+  }
+
+  .econtact__step {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--fc-line-light);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--fc-white);
+  }
+
+  .econtact__num {
+    font-size: var(--font-size-label);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--fc-champagne);
+  }
+
+  @media (min-width: 40rem) {
+    .econtact__process {
+      padding: var(--space-8);
+    }
+  }
+</style>
