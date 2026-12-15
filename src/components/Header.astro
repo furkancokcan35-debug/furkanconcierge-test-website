@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { site, whatsappLink } from '@/config/site';
-import { useTranslations, type Locale } from '@/i18n';
+import { useTranslations, locales, routes, isHomePath, pageFor, type Locale } from '@/i18n';
 
 interface Props {
   locale?: Locale;
@@ -11,13 +11,17 @@ const { locale = 'tr' } = Astro.props;
 const t = useTranslations(locale);
 const wa = whatsappLink(t.cta.whatsappMessage);
 // In-page anchors live on the home page; prefix them on sub-pages.
-const isHome = Astro.url.pathname === '/';
-const href = (h: string) => (h.startsWith('#') && !isHome ? `/${h}` : h);
+const isHome = isHomePath(locale, Astro.url.pathname);
+const home = routes[locale].home;
+const href = (h: string) => (h.startsWith('#') && !isHome ? `${home}${h}` : h);
+// Language switcher: the same page in every locale.
+const page = pageFor(locale, Astro.url.pathname);
+const languages = locales.map((l) => ({ locale: l, href: routes[l][page], ...useTranslations(l).langSwitch }));
 const current = (h: string) => (h === Astro.url.pathname.replace(/\/$/, '') ? 'page' : undefined);
 ---
 <header class="header" data-header>
   <div class="header__bar container">
-    <a href={isHome ? '#top' : '/'} class="header__logo" aria-label={t.a11y.home}>
+    <a href={isHome ? '#top' : home} class="header__logo" aria-label={t.a11y.home}>
       <Logo class="header__logo-full" />
       <Logo variant="monogram" class="header__logo-mono" />
     </a>
@@ -29,6 +33,16 @@ const current = (h: string) => (h === Astro.url.pathname.replace(/\/$/, '') ? 'p
         ))}
       </ul>
     </nav>
+
+    <ul class="lang header__lang" role="list" aria-label={t.langSwitch.label}>
+      {languages.map((l) => (
+        <li>
+          <a class="lang__link" href={l.href} hreflang={l.locale} lang={l.locale} aria-current={l.locale === locale ? 'true' : undefined}>
+            <span aria-hidden="true">{l.short}</span><span class="visually-hidden">{l.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
 
     <a class="header__cta" href={wa} target="_blank" rel="noopener">
       <Icon name="whatsapp" class="header__cta-icon" />
@@ -70,6 +84,15 @@ const current = (h: string) => (h === Astro.url.pathname.replace(/\/$/, '') ? 'p
           <span class="btn__arrow" aria-hidden="true">→</span>
           <span class="visually-hidden">{t.a11y.newTab}</span>
         </a>
+        <ul class="lang menu__lang" role="list" aria-label={t.langSwitch.label}>
+          {languages.map((l) => (
+            <li>
+              <a class="lang__link" href={l.href} hreflang={l.locale} lang={l.locale} aria-current={l.locale === locale ? 'true' : undefined}>
+                {l.name}
+              </a>
+            </li>
+          ))}
+        </ul>
         <p class="menu__meta">
           <span>{site.contact.whatsappDisplay}</span>
           <span>{site.city} · {site.languages.join(' · ')}</span>
@@ -308,8 +331,85 @@ const current = (h: string) => (h === Astro.url.pathname.replace(/\/$/, '') ? 'p
     transform: rotate(-45deg);
   }
 
+  /* Language switcher */
+  .lang {
+    display: flex;
+    align-items: center;
+  }
+
+  .lang li + li::before {
+    content: '·';
+    opacity: 0.5;
+    padding-inline: var(--space-1);
+  }
+
+  .lang__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    opacity: 0.6;
+    transition: opacity var(--duration-fast) var(--ease-luxury);
+  }
+
+  .lang__link::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.625rem;
+    height: 1px;
+    background: var(--fc-champagne);
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+    transition: transform 500ms var(--ease-luxury);
+  }
+
+  .lang__link:hover,
+  .lang__link:focus-visible,
+  .lang__link[aria-current='true'] {
+    opacity: 1;
+  }
+
+  .lang__link:hover::after,
+  .lang__link:focus-visible::after,
+  .lang__link[aria-current='true']::after {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+
+  .lang__link:active {
+    opacity: 0.7;
+  }
+
+  .header__lang {
+    display: none;
+    margin-left: calc(var(--space-8) * -0.5);
+  }
+
+  .menu__lang .lang__link {
+    min-width: 0;
+    font-size: var(--font-size-small);
+    letter-spacing: 0.04em;
+  }
+
+  .menu__lang .lang__link::after {
+    left: 0;
+    right: 0;
+  }
+
+  .menu__lang li + li::before {
+    padding-inline: var(--space-3);
+  }
+
   @media (min-width: 64rem) {
     .header__nav,
+    .header__lang,
     .header__cta {
       display: flex;
     }

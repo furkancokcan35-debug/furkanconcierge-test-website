@@ -25,6 +25,10 @@ export const gallery: GalleryItem[] = [
         caption: 'Formula 1 · Yas Marina, Abu Dhabi',
         alt: 'Yas Marina pistinin virajı, yanında ışıklı kabuğuyla Yas Hotel ve marinada demirli tekneler',
       },
+      es: {
+        caption: 'Fórmula 1 · Yas Marina, Abu Dabi',
+        alt: 'Una curva del circuito de Yas Marina junto al Yas Hotel con su cubierta iluminada y barcos amarrados en el puerto deportivo',
+      },
     },
   },
   {
@@ -35,6 +39,10 @@ export const gallery: GalleryItem[] = [
       tr: {
         caption: 'Kyoto, Japonya',
         alt: 'Akşam ışığında Kyoto’nun ahşap evleri arasından yükselen Yasaka Pagodası',
+      },
+      es: {
+        caption: 'Kioto, Japón',
+        alt: 'La pagoda Yasaka alzándose entre las casas de madera de Kioto con la luz del atardecer',
       },
     },
   },
@@ -47,6 +55,10 @@ export const gallery: GalleryItem[] = [
         caption: 'Maldivler',
         alt: 'Turkuaz lagün üzerinde ahşap iskelelerle bağlanan su üstü villalar',
       },
+      es: {
+        caption: 'Maldivas',
+        alt: 'Villas sobre el agua unidas por pasarelas de madera sobre una laguna turquesa',
+      },
     },
   },
   {
@@ -58,6 +70,10 @@ export const gallery: GalleryItem[] = [
         caption: 'Serengeti, Tanzanya',
         alt: 'Gün batımında akasya ağaçları arasında savanda ilerleyen açık tavanlı bir safari aracı',
       },
+      es: {
+        caption: 'Serengueti, Tanzania',
+        alt: 'Un vehículo de safari descapotable avanzando por la sabana entre acacias al atardecer',
+      },
     },
   },
   {
@@ -68,6 +84,10 @@ export const gallery: GalleryItem[] = [
       tr: {
         caption: 'Okyanusta bir sabah',
         alt: 'Kıvrılan bir dalganın içinde sörf yapan birinin silueti',
+      },
+      es: {
+        caption: 'Una mañana en el océano',
+        alt: 'La silueta de un surfista dentro de una ola que rompe',
       },
     },
   },

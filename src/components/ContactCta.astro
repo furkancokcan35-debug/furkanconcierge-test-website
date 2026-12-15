@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { site, whatsappLink } from '@/config/site';
-import { useTranslations, type Locale } from '@/i18n';
+import { useTranslations, routes, type Locale } from '@/i18n';
 
 interface Props {
   locale?: Locale;
@@ -27,7 +27,7 @@ const t = useTranslations(locale);
         <span class="visually-hidden">{t.a11y.newTab}</span>
       </a>
       <p class="cta__number">{site.contact.whatsappDisplay}</p>
-      <a class="link-arrow cta__form-link" href="/talep">
+      <a class="link-arrow cta__form-link" href={routes[locale].enquiry}>
         <span>{t.enquiry.homeLink}</span>
         <span class="btn__arrow" aria-hidden="true">→</span>
       </a>

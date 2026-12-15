@@ -38,6 +38,13 @@ export const services: Service[] = [
           'Turistik değil, gerçek Dubai. Size özel rota, yerel deneyimler ve şehrin farklı yüzlerini keşfetmeniz için kişiselleştirilmiş bir plan.',
         imageAlt: 'Dubai Creek’te geleneksel ahşap abra teknesinde oturan bir kaptan',
       },
+      es: {
+        title: 'Tour Privado por Dubái',
+        tag: 'A Su Medida',
+        description:
+          'No el Dubái turístico, sino el auténtico. Una ruta a su medida, experiencias locales y un plan personalizado para descubrir las distintas caras de la ciudad.',
+        imageAlt: 'Un capitán sentado en una abra tradicional de madera en Dubai Creek',
+      },
     },
   },
   {
@@ -51,6 +58,13 @@ export const services: Service[] = [
         description:
           'Özel restoranlardan popüler gece hayatı mekanlarına kadar, seyahatinizin tarzına uygun mekanları keşfetmenize ve rezervasyon sürecini kolaylaştırmanıza yardımcı oluyoruz.',
         imageAlt: 'Gün batımında şehre bakan bir rooftop barda oturan misafirlerin siluetleri',
+      },
+      es: {
+        title: 'Acceso a Restaurantes & Vida Nocturna',
+        tag: 'Cuidadosamente Seleccionado',
+        description:
+          'Desde restaurantes exclusivos hasta los locales de ocio nocturno más populares, le ayudamos a descubrir los lugares que encajan con su estilo de viaje y a simplificar las reservas.',
+        imageAlt: 'Siluetas de invitados sentados en un bar en una azotea con vistas a la ciudad al atardecer',
       },
     },
   },
@@ -66,6 +80,13 @@ export const services: Service[] = [
           'Havalimanına inişinizden itibaren seyahatinizin daha hızlı ve konforlu başlaması için VIP karşılama, havalimanı asistansı ve ihtiyacınıza uygun transfer seçeneklerini organize ediyoruz.',
         imageAlt: 'Gün ışığıyla dolan bir havalimanı terminalinde valiziyle yürüyen bir yolcu',
       },
+      es: {
+        title: 'Recepción VIP & Meet & Greet',
+        tag: 'De la Llegada a la Salida',
+        description:
+          'Desde el momento en que aterriza, organizamos recepción VIP, asistencia en el aeropuerto y las opciones de traslado que necesite para que su viaje empiece de forma más rápida y cómoda.',
+        imageAlt: 'Un viajero caminando con su maleta por una terminal de aeropuerto llena de luz natural',
+      },
     },
   },
   {
@@ -79,6 +100,13 @@ export const services: Service[] = [
         description:
           'Wakesurf, jet ski ve özel tekne turları. Dubai’nin en keyifli su aktivitelerini sizin için seçiyor, planlıyor ve rezervasyonlarını yapıyoruz.',
         imageAlt: 'Ahşap güverteli, minderli modern bir teknenin kıç tarafı',
+      },
+      es: {
+        title: 'Deportes Acuáticos',
+        tag: 'Un Día en el Mar',
+        description:
+          'Wakesurf, moto de agua y paseos privados en barco. Seleccionamos, planificamos y reservamos para usted las actividades acuáticas más divertidas de Dubái.',
+        imageAlt: 'La popa de un barco moderno con cubierta de madera y cojines',
       },
     },
   },
@@ -94,6 +122,13 @@ export const services: Service[] = [
           'Şehir içi konforlu araçlardan SUV ve aile araçlarına, üstü açık modellere kadar; seyahat planınıza ve ihtiyacınıza uygun kiralama seçenekleri.',
         imageAlt: 'Akşam ışığında, tarihi evlerin önüne park edilmiş koyu yeşil bir Range Rover',
       },
+      es: {
+        title: 'Alquiler de Vehículos',
+        tag: 'A Su Medida',
+        description:
+          'Desde coches cómodos para la ciudad hasta SUV, vehículos familiares y descapotables: opciones de alquiler adaptadas a su plan de viaje y a sus necesidades.',
+        imageAlt: 'Un Range Rover verde oscuro aparcado frente a casas históricas con la luz del atardecer',
+      },
     },
   },
   {
@@ -107,6 +142,13 @@ export const services: Service[] = [
         description:
           'İş seyahatlerinden fuar ve etkinlik organizasyonlarına, yönetici ulaşımından kurumsal misafirlerin ağırlanmasına kadar şirketlere ve profesyonellere özel seyahat çözümleri sunuyoruz.',
         imageAlt: 'Kemerli büyük bir pencerenin önünde, sıcak ışıklı çağdaş bir otel lounge’u',
+      },
+      es: {
+        title: 'Servicios Corporativos & Ejecutivos',
+        tag: 'Todo en Uno',
+        description:
+          'Desde viajes de negocios y ferias hasta la organización de eventos, el transporte de directivos y la atención a invitados corporativos, ofrecemos soluciones de viaje para empresas y profesionales.',
+        imageAlt: 'Un lounge de hotel contemporáneo con luz cálida frente a un gran ventanal en arco',
       },
     },
   },
@@ -122,6 +164,13 @@ export const services: Service[] = [
           'Dubai’ye taşınan ya da taşınmayı planlayan kişi ve ailelere ilk adımlarda kişisel destek: bölgeyi tanıma, günlük ihtiyaçlar, rezervasyonlar ve ulaşım.',
         imageAlt: 'Gün ışığı alan, şehir manzaralı modern bir yaşam alanı',
       },
+      es: {
+        title: 'Mudanza a Dubái & Asistencia Personal',
+        tag: 'Un Nuevo Comienzo',
+        description:
+          'Apoyo personal en los primeros pasos para personas y familias que se mudan o planean mudarse a Dubái: conocer la zona, necesidades del día a día, reservas y transporte.',
+        imageAlt: 'Un espacio moderno y luminoso con vistas a la ciudad',
+      },
     },
   },
   {
@@ -135,6 +184,13 @@ export const services: Service[] = [
         description:
           'Dubai ve farklı destinasyonlarda dil eğitimi almak isteyenler için okul araştırması, program seçenekleri, başvuru süreci ve seyahat planlamasında kişisel destek sağlıyoruz.',
         imageAlt: 'Kitaplarla çevrili sakin bir çalışma alanında kitap okuyan bir öğrenci',
+      },
+      es: {
+        title: 'Asistencia con Escuelas de Idiomas',
+        tag: 'Orientación Personal',
+        description:
+          'Para quienes desean estudiar idiomas en Dubái y otros destinos, ofrecemos apoyo personal en la búsqueda de escuelas, las opciones de programa, el proceso de inscripción y la planificación del viaje.',
+        imageAlt: 'Un estudiante leyendo en un tranquilo espacio de estudio rodeado de libros',
       },
     },
   },

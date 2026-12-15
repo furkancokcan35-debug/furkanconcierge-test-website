@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { services } from '@/data/services';
 import { site, whatsappLink } from '@/config/site';
-import { useTranslations, type Locale } from '@/i18n';
+import { useTranslations, routes, isHomePath, type Locale } from '@/i18n';
 
 interface Props {
   locale?: Locale;
@@ -11,7 +11,7 @@ interface Props {
 const { locale = 'tr' } = Astro.props;
 const t = useTranslations(locale);
 const year = new Date().getFullYear();
-const servicesBase = Astro.url.pathname === '/' ? '' : '/';
+const servicesBase = isHomePath(locale, Astro.url.pathname) ? '' : routes[locale].home;
 ---
 <footer class="footer grain" data-cta-zone>
   <div class="container">

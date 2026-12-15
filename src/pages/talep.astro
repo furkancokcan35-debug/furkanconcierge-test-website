@@ -10,7 +10,7 @@ import { useTranslations } from '@/i18n';
 const locale = 'tr';
 const t = useTranslations(locale);
 ---
-<BaseLayout locale={locale} title={t.enquiry.meta.title} description={t.enquiry.meta.description}>
+<BaseLayout locale={locale} page="enquiry" title={t.enquiry.meta.title} description={t.enquiry.meta.description}>
   <Header locale={locale} />
   <main id="main">
     <EnquiryHero locale={locale} />

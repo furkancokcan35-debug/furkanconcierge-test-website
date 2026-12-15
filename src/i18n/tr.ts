@@ -1,8 +1,19 @@
 /**
  * Turkish copy — the primary language of the site.
- * To add English: copy this file to en.ts, translate the values,
- * register it in ./index.ts and add a page at src/pages/en/index.astro.
+ * To add a language: copy es.ts, translate the values, register it in ./index.ts
+ * (dictionaries + routes) and add its pages under src/pages/<locale>/.
  */
+/** One FAQ entry: answer paragraphs, plus an optional bullet list after them. */
+export interface FaqItem {
+  q: string;
+  a: string[];
+  list?: string[];
+}
+export interface FaqGroup {
+  title: string;
+  items: FaqItem[];
+}
+
 export const tr = {
   lang: 'tr',
   locale: 'tr_TR',
@@ -27,8 +38,10 @@ export const tr = {
     { label: 'Hizmetler', href: '#hizmetler' },
     { label: 'Nasıl Çalışır', href: '#nasil-calisir' },
     { label: 'Neden Biz', href: '#neden-biz' },
+    { label: 'SSS', href: '#sss' },
     { label: 'İletişim', href: '/talep' },
   ],
+  langSwitch: { label: 'Dil seçimi', short: 'TR', name: 'Türkçe' },
   navCta: 'WhatsApp',
   menuLabel: 'Menü',
   closeLabel: 'Kapat',
@@ -130,6 +143,122 @@ export const tr = {
       },
     ],
     imageAlt: 'Dubai kıyı şeridinin ve Palm Jumeirah’nın havadan görünümü',
+  },
+
+  faq: {
+    label: 'SSS',
+    title: ['Sıkça Sorulan', 'Sorular'],
+    subtitle: 'Furkan Concierge hizmetleri hakkında merak ettiğiniz her şey.',
+    groups: [
+      {
+        title: 'Genel Bilgiler',
+        items: [
+          {
+            q: 'Concierge hizmeti nedir?',
+            a: [
+              'Concierge, seyahatinizi veya Dubai’deki günlük yaşamınızı daha konforlu, kolay ve kişiselleştirilmiş hale getiren özel asistanlık hizmetidir. Furkan Concierge olarak ihtiyaçlarınızı anlayarak size en uygun deneyimleri planlıyor, rezervasyonlarınızı organize ediyor ve süreç boyunca Türkçe destek sağlıyoruz.',
+            ],
+          },
+          {
+            q: 'Furkan Concierge kimler için hizmet veriyor?',
+            a: [
+              'Başta Dubai’yi ziyaret eden Türk misafirler olmak üzere, Dubai’de yaşayan, iş seyahati gerçekleştiren veya özel organizasyonlar planlayan bireylere ve şirketlere hizmet veriyoruz.',
+            ],
+          },
+          {
+            q: 'Sadece Dubai’de mi hizmet veriyorsunuz?',
+            a: [
+              'Dubai merkezli çalışıyoruz. Bununla birlikte, talebinize ve hizmetin kapsamına bağlı olarak Abu Dhabi ve diğer uluslararası destinasyonlarda da organizasyon ve seyahat desteği sunabiliyoruz.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Ücretlendirme ve Ödeme',
+        items: [
+          {
+            q: 'Concierge hizmetinin ücreti ne kadar?',
+            a: [
+              'Hizmet ücretleri talebinizin kapsamına, süresine ve ihtiyaçlarınıza göre değişiklik gösterir. Bazı hizmetlerde sabit organizasyon ücreti, bazılarında ise kişiye özel fiyatlandırma uygulanır. İhtiyaçlarınızı öğrendikten sonra size önceden şeffaf bir fiyat teklifi sunuyoruz.',
+            ],
+          },
+          {
+            q: 'Nasıl ödeme yapabilirim?',
+            a: [
+              'Ödeme yöntemleri, tercih edilen hizmete ve rezervasyon sağlayıcısına göre değişebilir. Ödeme detayları, toplam tutar ve varsa ön ödeme koşulları rezervasyon öncesinde açıkça paylaşılır.',
+            ],
+          },
+          {
+            q: 'Rezervasyon iptali veya değişiklik yapılabilir mi?',
+            a: [
+              'İptal ve değişiklik koşulları, satın alınan hizmetin veya rezervasyonun sağlayıcısına göre farklılık gösterebilir. Rezervasyon öncesinde ilgili koşulları sizinle paylaşıyoruz.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Hizmetlerimiz',
+        items: [
+          {
+            q: 'Hangi hizmetleri sunuyorsunuz?',
+            a: ['Furkan Concierge kapsamında sunduğumuz başlıca hizmetler:'],
+            list: [
+              'Dubai’de VIP ve kişiselleştirilmiş seyahat planlaması',
+              'Havalimanı transferi ve özel araç organizasyonu',
+              'Özel yat ve tekne turları',
+              'Jet ski, wake surf ve su sporları',
+              'Çöl safarisi ve özel deneyimler',
+              'Restoran, beach club ve etkinlik rezervasyonları',
+              'Lüks araç kiralama organizasyonu',
+              'Padel, fitness ve outdoor aktiviteler',
+              'Wellness, spa, sauna ve cold plunge deneyimleri',
+              'Kurumsal seyahat ve etkinlik organizasyonu',
+            ],
+          },
+          {
+            q: 'Dubai vizesi konusunda yardımcı oluyor musunuz?',
+            a: [
+              'Evet. Dubai seyahatiniz için vize başvuru sürecinde bilgilendirme ve uygun hizmet sağlayıcılar üzerinden başvuru desteği sunabiliyoruz. Başvuru sonucu ilgili resmi makamların değerlendirmesine bağlıdır.',
+            ],
+          },
+          {
+            q: 'Restoran, beach club veya etkinlik rezervasyonu yapabilir misiniz?',
+            a: [
+              'Evet. Tercihlerinize, bütçenize ve seyahat tarihinize göre restoran, beach club, festival, konser ve özel etkinlikler için uygun seçenekleri araştırıp rezervasyon sürecini organize edebiliriz.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Destek ve İletişim',
+        items: [
+          {
+            q: 'Seyahatim boyunca sizinle iletişimde kalabilir miyim?',
+            a: [
+              'Kesinlikle. İhtiyacınıza göre seyahat öncesinde planlama, seyahat sırasında organizasyon desteği ve rezervasyonlarınızla ilgili koordinasyon sağlıyoruz. İletişim ve destek kapsamı, aldığınız hizmete göre belirlenir.',
+            ],
+          },
+          {
+            q: 'Son dakika taleplerimi karşılayabilir misiniz?',
+            a: [
+              'Müsaitlik ve hizmet sağlayıcıların koşullarına bağlı olarak son dakika taleplerinizi de değerlendirebiliriz. Ancak özellikle popüler restoranlar, etkinlikler ve özel organizasyonlar için önceden iletişime geçmenizi öneriyoruz.',
+            ],
+          },
+          {
+            q: 'Nasıl hizmet alabilirim?',
+            a: [
+              'Web sitemizdeki WhatsApp iletişim butonu üzerinden bize ulaşabilirsiniz. İhtiyaçlarınızı ve beklentilerinizi öğrendikten sonra size uygun seçenekleri ve fiyat teklifimizi iletiyoruz.',
+            ],
+          },
+        ],
+      },
+    ] as FaqGroup[],
+    cta: {
+      title: 'Aradığınız cevabı bulamadınız mı?',
+      body: 'Size özel çözümler ve kişiselleştirilmiş hizmetler hakkında bizimle iletişime geçin.',
+      button: 'WhatsApp Üzerinden İletişime Geçin',
+      whatsappMessage: 'Merhaba, hizmetleriniz hakkında bir sorum var.',
+    },
   },
 
   cta: {

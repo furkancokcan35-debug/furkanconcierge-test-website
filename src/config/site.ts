@@ -20,7 +20,7 @@ export const site = {
      * Contact email. Leave null until a real inbox exists: the email block and the
      * "E-posta ile gönder" button on /talep stay hidden while this is null.
      */
-    email: null as string | null, // e.g. 'hello@furkanconcierge.com'
+    email: 'info@furkanconcierge.com' as string | null,
   },
 
   /** Legal pages. The privacy consent text on /talep links here once a page exists. */

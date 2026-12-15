@@ -3,21 +3,23 @@ import '@/styles/global.css';
 import { getImage } from 'astro:assets';
 import { site, whatsappLink } from '@/config/site';
 import { services } from '@/data/services';
-import type { Locale } from '@/i18n';
-import { useTranslations } from '@/i18n';
+import { useTranslations, locales, defaultLocale, routes, type Locale, type Page } from '@/i18n';
 import ogSource from '@/assets/images/hero-positano.jpg';
 
 interface Props {
   locale?: Locale;
+  /** Which page this is, so hreflang links can point at its translations. */
+  page?: Page;
   title?: string;
   description?: string;
 }
-const { locale = 'tr' } = Astro.props;
+const { locale = 'tr', page = 'home' } = Astro.props;
 const t = useTranslations(locale);
 const title = Astro.props.title ?? t.meta.title;
 const description = Astro.props.description ?? t.meta.description;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
+const alternates = locales.map((l) => ({ lang: l, href: new URL(routes[l][page], site.url).href }));
 const og = await getImage({ src: ogSource, width: 1200, height: 630, format: 'jpg', quality: 80, fit: 'cover', position: 'center' });
 const ogUrl = new URL(og.src, site.url).href;
 
@@ -29,6 +31,7 @@ const jsonLd = {
   image: ogUrl,
   description: t.meta.description,
   telephone: `+${site.contact.whatsappNumber}`,
+  ...(site.contact.email && { email: site.contact.email }),
   areaServed: [{ '@type': 'City', name: 'Dubai' }, 'Worldwide'],
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.countryCode },
   knowsLanguage: ['tr', 'en', 'es'],
@@ -40,7 +43,7 @@ const jsonLd = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Hizmetler',
+    name: t.footer.servicesTitle,
     itemListElement: services.map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.copy[locale].title, description: s.copy[locale].description },
@@ -57,14 +60,15 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="tr" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.lang === defaultLocale)!.href} />
     <meta name="theme-color" content="#171817" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content={t.locale} />
+    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={useTranslations(l).locale} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
