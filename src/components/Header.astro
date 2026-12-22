@@ -80,7 +80,7 @@ const current = (h: string) => (h === Astro.url.pathname.replace(/\/$/, '') ? 'p
       <div class="menu__foot" style={`--i:${t.nav.length}`}>
         <a class="btn btn--light menu__cta" href={wa} target="_blank" rel="noopener">
           <Icon name="whatsapp" class="btn__icon" />
-          <span>{t.hero.secondaryCta}</span>
+          <span>{t.cta.button}</span>
           <span class="btn__arrow" aria-hidden="true">→</span>
           <span class="visually-hidden">{t.a11y.newTab}</span>
         </a>
@@ -515,6 +515,7 @@ const current = (h: string) => (h === Astro.url.pathname.replace(/\/$/, '') ? 'p
 
   .menu__cta {
     width: 100%;
+    padding-inline: var(--space-2); /* the longest label still fits at 320px */
   }
 
   .menu__meta {
