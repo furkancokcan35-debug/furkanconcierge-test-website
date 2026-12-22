@@ -1,7 +1,8 @@
 import { tr } from './tr';
+import { en } from './en';
 import { es } from './es';
 
-export const dictionaries = { tr, es } as const;
+export const dictionaries = { tr, en, es } as const;
 export type Locale = keyof typeof dictionaries;
 export const defaultLocale: Locale = 'tr';
 export const locales = Object.keys(dictionaries) as Locale[];
@@ -13,6 +14,7 @@ export function useTranslations(locale: Locale = defaultLocale) {
 /** Localised URL of every page. Add a key here when a new page is added. */
 export const routes = {
   tr: { home: '/', enquiry: '/talep' },
+  en: { home: '/en/', enquiry: '/en/enquiry' },
   es: { home: '/es/', enquiry: '/es/solicitud' },
 } as const satisfies Record<Locale, Record<string, string>>;
 export type Page = keyof (typeof routes)[Locale];

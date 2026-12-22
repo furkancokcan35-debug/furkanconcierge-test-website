@@ -25,6 +25,10 @@ export const gallery: GalleryItem[] = [
         caption: 'Formula 1 · Yas Marina, Abu Dhabi',
         alt: 'Yas Marina pistinin virajı, yanında ışıklı kabuğuyla Yas Hotel ve marinada demirli tekneler',
       },
+      en: {
+        caption: 'Formula 1 · Yas Marina, Abu Dhabi',
+        alt: 'A corner of the Yas Marina circuit beside the Yas Hotel with its illuminated shell, and boats moored in the marina',
+      },
       es: {
         caption: 'Fórmula 1 · Yas Marina, Abu Dabi',
         alt: 'Una curva del circuito de Yas Marina junto al Yas Hotel con su cubierta iluminada y barcos amarrados en el puerto deportivo',
@@ -39,6 +43,10 @@ export const gallery: GalleryItem[] = [
       tr: {
         caption: 'Kyoto, Japonya',
         alt: 'Akşam ışığında Kyoto’nun ahşap evleri arasından yükselen Yasaka Pagodası',
+      },
+      en: {
+        caption: 'Kyoto, Japan',
+        alt: 'Yasaka Pagoda rising among the wooden houses of Kyoto in the evening light',
       },
       es: {
         caption: 'Kioto, Japón',
@@ -55,6 +63,10 @@ export const gallery: GalleryItem[] = [
         caption: 'Maldivler',
         alt: 'Turkuaz lagün üzerinde ahşap iskelelerle bağlanan su üstü villalar',
       },
+      en: {
+        caption: 'Maldives',
+        alt: 'Overwater villas linked by wooden walkways above a turquoise lagoon',
+      },
       es: {
         caption: 'Maldivas',
         alt: 'Villas sobre el agua unidas por pasarelas de madera sobre una laguna turquesa',
@@ -70,6 +82,10 @@ export const gallery: GalleryItem[] = [
         caption: 'Serengeti, Tanzanya',
         alt: 'Gün batımında akasya ağaçları arasında savanda ilerleyen açık tavanlı bir safari aracı',
       },
+      en: {
+        caption: 'Serengeti, Tanzania',
+        alt: 'An open-top safari vehicle crossing the savannah among acacia trees at sunset',
+      },
       es: {
         caption: 'Serengueti, Tanzania',
         alt: 'Un vehículo de safari descapotable avanzando por la sabana entre acacias al atardecer',
@@ -84,6 +100,10 @@ export const gallery: GalleryItem[] = [
       tr: {
         caption: 'Okyanusta bir sabah',
         alt: 'Kıvrılan bir dalganın içinde sörf yapan birinin silueti',
+      },
+      en: {
+        caption: 'A morning on the ocean',
+        alt: 'The silhouette of a surfer inside a curling wave',
       },
       es: {
         caption: 'Una mañana en el océano',

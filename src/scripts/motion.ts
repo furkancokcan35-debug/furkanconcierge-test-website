@@ -11,6 +11,8 @@ window.__fcMotion = true;
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = window.matchMedia('(min-width: 64rem)');
+/** Width at which the header shows its full nav instead of the menu button (see Header.astro). */
+const headerNav = window.matchMedia('(min-width: 72rem)');
 
 /* ───────── Reveals ───────── */
 function initReveals() {
@@ -143,7 +145,7 @@ function initMenu() {
       }
     }
   });
-  desktop.addEventListener('change', (e) => e.matches && setOpen(false));
+  headerNav.addEventListener('change', (e) => e.matches && setOpen(false));
 }
 
 /* ───────── Subtle parallax (desktop, motion allowed) ───────── */

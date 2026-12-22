@@ -38,6 +38,13 @@ export const services: Service[] = [
           'Turistik değil, gerçek Dubai. Size özel rota, yerel deneyimler ve şehrin farklı yüzlerini keşfetmeniz için kişiselleştirilmiş bir plan.',
         imageAlt: 'Dubai Creek’te geleneksel ahşap abra teknesinde oturan bir kaptan',
       },
+      en: {
+        title: 'Private Dubai Tour',
+        tag: 'Tailored to You',
+        description:
+          'Not the tourist version, but the real Dubai. A route of your own, local experiences and a personalised plan for discovering the different sides of the city.',
+        imageAlt: 'A captain sitting in a traditional wooden abra on Dubai Creek',
+      },
       es: {
         title: 'Tour Privado por Dubái',
         tag: 'A Su Medida',
@@ -58,6 +65,13 @@ export const services: Service[] = [
         description:
           'Özel restoranlardan popüler gece hayatı mekanlarına kadar, seyahatinizin tarzına uygun mekanları keşfetmenize ve rezervasyon sürecini kolaylaştırmanıza yardımcı oluyoruz.',
         imageAlt: 'Gün batımında şehre bakan bir rooftop barda oturan misafirlerin siluetleri',
+      },
+      en: {
+        title: 'Restaurant & Nightlife Access',
+        tag: 'Personally Selected',
+        description:
+          'From distinctive restaurants to popular nightlife venues, we help you discover the places that suit your style of travel and make reservations easier.',
+        imageAlt: 'Silhouettes of guests at a rooftop bar overlooking the city at sunset',
       },
       es: {
         title: 'Acceso a Restaurantes & Vida Nocturna',
@@ -80,6 +94,13 @@ export const services: Service[] = [
           'Havalimanına inişinizden itibaren seyahatinizin daha hızlı ve konforlu başlaması için VIP karşılama, havalimanı asistansı ve ihtiyacınıza uygun transfer seçeneklerini organize ediyoruz.',
         imageAlt: 'Gün ışığıyla dolan bir havalimanı terminalinde valiziyle yürüyen bir yolcu',
       },
+      en: {
+        title: 'VIP Airport Welcome & Meet & Greet',
+        tag: 'From Arrival to Departure',
+        description:
+          'From the moment you land, we arrange a VIP welcome, airport assistance and the transfer options you need, so your trip begins faster and more comfortably.',
+        imageAlt: 'A traveller walking with a suitcase through an airport terminal filled with daylight',
+      },
       es: {
         title: 'Recepción VIP & Meet & Greet',
         tag: 'De la Llegada a la Salida',
@@ -100,6 +121,13 @@ export const services: Service[] = [
         description:
           'Wakesurf, jet ski ve özel tekne turları. Dubai’nin en keyifli su aktivitelerini sizin için seçiyor, planlıyor ve rezervasyonlarını yapıyoruz.',
         imageAlt: 'Ahşap güverteli, minderli modern bir teknenin kıç tarafı',
+      },
+      en: {
+        title: 'Water Sports',
+        tag: 'A Day at Sea',
+        description:
+          'Wakesurfing, jet skiing and private boat trips. We select, plan and book Dubai’s most enjoyable water activities for you.',
+        imageAlt: 'The stern of a modern boat with a wooden deck and cushions',
       },
       es: {
         title: 'Deportes Acuáticos',
@@ -122,6 +150,13 @@ export const services: Service[] = [
           'Şehir içi konforlu araçlardan SUV ve aile araçlarına, üstü açık modellere kadar; seyahat planınıza ve ihtiyacınıza uygun kiralama seçenekleri.',
         imageAlt: 'Akşam ışığında, tarihi evlerin önüne park edilmiş koyu yeşil bir Range Rover',
       },
+      en: {
+        title: 'Car Rental',
+        tag: 'Suited to You',
+        description:
+          'From comfortable city cars to SUVs, family vehicles and convertibles: rental options that suit your travel plans and your needs.',
+        imageAlt: 'A dark green Range Rover parked in front of historic houses in the evening light',
+      },
       es: {
         title: 'Alquiler de Vehículos',
         tag: 'A Su Medida',
@@ -142,6 +177,13 @@ export const services: Service[] = [
         description:
           'İş seyahatlerinden fuar ve etkinlik organizasyonlarına, yönetici ulaşımından kurumsal misafirlerin ağırlanmasına kadar şirketlere ve profesyonellere özel seyahat çözümleri sunuyoruz.',
         imageAlt: 'Kemerli büyük bir pencerenin önünde, sıcak ışıklı çağdaş bir otel lounge’u',
+      },
+      en: {
+        title: 'Corporate & Executive Services',
+        tag: 'One Point of Contact',
+        description:
+          'From business trips, trade fairs and events to executive transport and hosting corporate guests, we offer travel solutions for companies and professionals.',
+        imageAlt: 'A contemporary hotel lounge with warm lighting in front of a large arched window',
       },
       es: {
         title: 'Servicios Corporativos & Ejecutivos',
@@ -164,6 +206,13 @@ export const services: Service[] = [
           'Dubai’ye taşınan ya da taşınmayı planlayan kişi ve ailelere ilk adımlarda kişisel destek: bölgeyi tanıma, günlük ihtiyaçlar, rezervasyonlar ve ulaşım.',
         imageAlt: 'Gün ışığı alan, şehir manzaralı modern bir yaşam alanı',
       },
+      en: {
+        title: 'Moving to Dubai & Personal Assistance',
+        tag: 'A New Beginning',
+        description:
+          'Personal support with the first steps for individuals and families who are moving, or planning to move, to Dubai: getting to know the area, daily needs, reservations and transport.',
+        imageAlt: 'A bright, modern living space with a city view',
+      },
       es: {
         title: 'Mudanza a Dubái & Asistencia Personal',
         tag: 'Un Nuevo Comienzo',
@@ -184,6 +233,13 @@ export const services: Service[] = [
         description:
           'Dubai ve farklı destinasyonlarda dil eğitimi almak isteyenler için okul araştırması, program seçenekleri, başvuru süreci ve seyahat planlamasında kişisel destek sağlıyoruz.',
         imageAlt: 'Kitaplarla çevrili sakin bir çalışma alanında kitap okuyan bir öğrenci',
+      },
+      en: {
+        title: 'Language School Assistance',
+        tag: 'Personal Guidance',
+        description:
+          'For those who want to study a language in Dubai or elsewhere, we offer personal support with school research, programme options, applications and travel planning.',
+        imageAlt: 'A student reading in a quiet study space surrounded by books',
       },
       es: {
         title: 'Asistencia con Escuelas de Idiomas',

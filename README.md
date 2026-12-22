@@ -1,7 +1,7 @@
 # Furkan Concierge — website
 
 Static site built with [Astro](https://astro.build). Zero client framework; one small motion script.
-Turkish-first, structured for an English version later. Visual/verbal rules: `BRAND_GUIDELINES.md`.
+Turkish-first, with English (`/en/`) and Spanish (`/es/`) versions. Visual/verbal rules: `BRAND_GUIDELINES.md`.
 
 ## Commands
 
@@ -19,7 +19,7 @@ Deploys to Netlify as-is (`netlify.toml`).
 
 ```
 src/config/site.ts        WhatsApp number, social links, logo paths, site URL   ← edit contact info here
-src/i18n/tr.ts            all Turkish page copy (headlines, CTAs, metadata)
+src/i18n/{tr,en,es}.ts    page copy per language (headlines, CTAs, metadata)
 src/data/services.ts      the 8 services (copy, image, crop)
 src/data/gallery.ts       "Seçilmiş Anlar" images and captions
 src/styles/tokens.css     brand design tokens (colours, type scale, spacing, motion)
@@ -39,8 +39,8 @@ public/logo/              drop final logo SVGs here (see README inside)
 - **Founder photo** → replace `src/assets/images/founder-desert.jpg` (WhyUs section) with a real portrait.
 - **Photography** → current images are Unsplash placeholders (free licence). Replace files in `src/assets/images/` with own photography when available, keeping the filenames, or update the imports.
 
-## Adding English
+## Adding a language
 
-1. Copy `src/i18n/tr.ts` → `en.ts`, translate, register it in `src/i18n/index.ts`.
-2. Add an `en` entry to each item's `copy` in `src/data/services.ts` and `gallery.ts`.
-3. Add `'en'` to `locales` in `astro.config.mjs` and create `src/pages/en/index.astro` passing `locale="en"`.
+1. Copy `src/i18n/en.ts` → `<locale>.ts`, translate, register it in `src/i18n/index.ts` (dictionaries + routes).
+2. Add a `<locale>` entry to each item's `copy` in `src/data/services.ts` and `gallery.ts`.
+3. Add it to `locales` in `astro.config.mjs`, create its two pages under `src/pages/<locale>/`, and list them in `public/sitemap.xml`.

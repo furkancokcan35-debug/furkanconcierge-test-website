@@ -198,6 +198,7 @@ const current = (h: string) => (h === Astro.url.pathname.replace(/\/$/, '') ? 'p
     min-height: 2.75rem;
     font-size: 0.8125rem;
     font-weight: 500;
+    white-space: nowrap;
     letter-spacing: 0.06em;
   }
 
@@ -337,6 +338,11 @@ const current = (h: string) => (h === Astro.url.pathname.replace(/\/$/, '') ? 'p
     align-items: center;
   }
 
+  .lang li {
+    display: flex;
+    align-items: center;
+  }
+
   .lang li + li::before {
     content: '·';
     opacity: 0.5;
@@ -407,7 +413,8 @@ const current = (h: string) => (h === Astro.url.pathname.replace(/\/$/, '') ? 'p
     padding-inline: var(--space-3);
   }
 
-  @media (min-width: 64rem) {
+  /* Wider than the usual 64rem: nav + three languages + CTA need the room. Keep in sync with `headerNav` in motion.ts */
+  @media (min-width: 72rem) {
     .header__nav,
     .header__lang,
     .header__cta {
