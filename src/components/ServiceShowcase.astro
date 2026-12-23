@@ -10,7 +10,7 @@ import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { services } from '@/data/services';
 import { whatsappLink } from '@/config/site';
-import { useTranslations, type Locale } from '@/i18n';
+import { useTranslations, routes, type Locale } from '@/i18n';
 
 interface Props {
   locale?: Locale;
@@ -60,17 +60,25 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
                   </div>
                   <h3 class="h3 item__title" id={`${service.id}-title`}>{c.title}</h3>
                   <p class="item__desc muted">{c.description}</p>
-                  <a
-                    class="link-arrow item__link"
-                    href={whatsappLink(`${t.services.whatsappPrefix} ${c.title}`)}
-                    target="_blank"
-                    rel="noopener"
-                    data-showcase-focus={i}
-                  >
-                    <span>{t.services.cta}</span>
-                    <span class="btn__arrow" aria-hidden="true">→</span>
-                    <span class="visually-hidden">— {c.title} {t.a11y.newTab}</span>
-                  </a>
+                  {service.page ? (
+                    <a class="link-arrow item__link" href={routes[locale][service.page]} data-showcase-focus={i}>
+                      <span>{t.relocation.more}</span>
+                      <span class="btn__arrow" aria-hidden="true">→</span>
+                      <span class="visually-hidden">— {c.title}</span>
+                    </a>
+                  ) : (
+                    <a
+                      class="link-arrow item__link"
+                      href={whatsappLink(`${t.services.whatsappPrefix} ${c.title}`)}
+                      target="_blank"
+                      rel="noopener"
+                      data-showcase-focus={i}
+                    >
+                      <span>{t.services.cta}</span>
+                      <span class="btn__arrow" aria-hidden="true">→</span>
+                      <span class="visually-hidden">— {c.title} {t.a11y.newTab}</span>
+                    </a>
+                  )}
                 </div>
               </article>
             </li>

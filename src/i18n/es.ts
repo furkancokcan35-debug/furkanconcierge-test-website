@@ -26,6 +26,7 @@ export const es: Dictionary = {
 
   nav: [
     { label: 'Servicios', href: '#hizmetler' },
+    { label: 'Mudanza', href: '/es/mudarse-a-dubai' },
     { label: 'Cómo Funciona', href: '#nasil-calisir' },
     { label: 'Por Qué Nosotros', href: '#neden-biz' },
     { label: 'FAQ', href: '#sss' },
@@ -271,6 +272,73 @@ export const es: Dictionary = {
   },
 
   stickyCta: 'Escríbanos por WhatsApp',
+
+  relocation: {
+    meta: {
+      title: 'Mudanza a Dubái · Furkan Concierge',
+      description:
+        'Un único interlocutor para familias y personas que se mudan a Dubái: elección de barrio, búsqueda de vivienda, colegios, visado de residencia, Emirates ID, creación de empresa y todos los detalles de los primeros meses.',
+    },
+    hero: {
+      eyebrow: 'Asesoría para Mudarse a Dubái',
+      titleLines: ['Una nueva ciudad,', 'un único interlocutor.'],
+      accent: 'un único interlocutor.',
+      lead:
+        'Acompañamos a familias y personas que piensan mudarse a Dubái desde el primer día de la decisión hasta el día en que se instalan. Desde el barrio en el que vivirán hasta el colegio de sus hijos, desde su cuenta bancaria hasta la creación de su empresa, planificamos cada paso por usted y le ponemos en contacto con las personas adecuadas.',
+      cta: 'Agende una Llamada por WhatsApp',
+      secondary: 'Ver los paquetes',
+      imageAlt: 'Una maleta recién abierta en un piso luminoso con vistas a la ciudad',
+    },
+    steps: {
+      label: 'Qué Hacemos',
+      title: ['Desde el día que decide', 'hasta el día que se instala.'],
+      items: [
+        {
+          title: 'Primera conversación',
+          body: 'Escuchamos su presupuesto, su situación laboral, su familia y su estilo de vida, y juntos definimos los barrios que le convienen y la hoja de ruta.',
+        },
+        {
+          title: 'Vivienda',
+          body: 'Le ponemos en contacto con agentes inmobiliarios de confianza y con licencia, según su presupuesto y expectativas. Organizamos las visitas y le explicamos qué revisar antes de firmar.',
+        },
+        {
+          title: 'Colegio',
+          body: 'Preparamos una lista de colegios según el currículo que prefiera y organizamos las visitas y el calendario de solicitudes.',
+        },
+        {
+          title: 'Trámites oficiales',
+          body: 'Para el visado de residencia, el Emirates ID y la creación de empresa, le derivamos a especialistas de confianza y seguimos el proceso en su nombre.',
+        },
+        {
+          title: 'Vida diaria',
+          body: 'Cuenta bancaria, línea de teléfono, coche, seguro médico, alta de luz y agua: estamos a su lado en cada detalle de los primeros meses.',
+        },
+        {
+          title: 'Los primeros 30 días',
+          body: 'Después de la mudanza, seguimos a un solo mensaje de WhatsApp.',
+        },
+      ],
+    },
+    packages: {
+      label: 'Paquetes',
+      title: ['El apoyo', 'que necesite.'],
+      featured: 'El más completo',
+      items: [
+        { title: 'Llamada de Descubrimiento', body: 'Una reunión individual de una hora y una hoja de ruta de mudanza a su medida.' },
+        { title: 'Vivienda y Colegio', body: 'Elección de barrio, búsqueda de vivienda y proceso escolar.' },
+        { title: 'Mudanza Completa', body: 'Todos los pasos y 30 días de apoyo personal después de la mudanza.' },
+      ],
+      pricing: 'Cada mudanza es diferente. El precio se define tras la primera conversación, según lo que necesite.',
+      ask: 'Consultar este paquete',
+      askPrefix: 'Hola, me gustaría recibir información sobre este paquete de mudanza a Dubái:',
+    },
+    cta: {
+      title: ['Hablemos de su mudanza.'],
+      button: 'Agende una Llamada por WhatsApp',
+      whatsappMessage: 'Hola, me gustaría agendar una llamada sobre mudarme a Dubái.',
+    },
+    more: 'Ver los Detalles',
+  },
 
   enquiry: {
     meta: {

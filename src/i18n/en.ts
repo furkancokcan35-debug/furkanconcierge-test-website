@@ -26,6 +26,7 @@ export const en: Dictionary = {
 
   nav: [
     { label: 'Services', href: '#hizmetler' },
+    { label: 'Relocation', href: '/en/moving-to-dubai' },
     { label: 'How It Works', href: '#nasil-calisir' },
     { label: 'Why Us', href: '#neden-biz' },
     { label: 'FAQ', href: '#sss' },
@@ -271,6 +272,73 @@ export const en: Dictionary = {
   },
 
   stickyCta: 'Message us on WhatsApp',
+
+  relocation: {
+    meta: {
+      title: 'Relocation to Dubai · Furkan Concierge',
+      description:
+        'One point of contact for families and individuals moving to Dubai: choosing a neighbourhood, finding a home, schools, residence visa, Emirates ID, company setup and every detail of the first months.',
+    },
+    hero: {
+      eyebrow: 'Relocation to Dubai',
+      titleLines: ['A new city,', 'one point of contact.'],
+      accent: 'one point of contact.',
+      lead:
+        'We guide families and individuals considering a move to Dubai from the day they decide until the day they settle in. From the neighbourhood you will live in to your children’s school, from your bank account to setting up your company, we plan every step for you and put you in touch with the right people.',
+      cta: 'Book a Call on WhatsApp',
+      secondary: 'See the packages',
+      imageAlt: 'A freshly opened suitcase in a sunlit flat with a city view',
+    },
+    steps: {
+      label: 'What We Do',
+      title: ['From the day you decide', 'to the day you settle in.'],
+      items: [
+        {
+          title: 'First conversation',
+          body: 'We listen to your budget, your work, your family and your lifestyle, and together we map out the neighbourhoods that suit you and your plan.',
+        },
+        {
+          title: 'Home',
+          body: 'We connect you with trusted, licensed property agents who match your budget and expectations. We plan the viewings and explain what to check before you sign.',
+        },
+        {
+          title: 'School',
+          body: 'We prepare a school shortlist based on your preferred curriculum and organise school visits and the application timeline.',
+        },
+        {
+          title: 'Paperwork',
+          body: 'For your residence visa, Emirates ID and company setup, we refer you to specialists we trust and follow up on the process on your behalf.',
+        },
+        {
+          title: 'Daily life',
+          body: 'Bank account, phone line, car, health insurance, electricity and water: we are with you for every detail of the first months.',
+        },
+        {
+          title: 'The first 30 days',
+          body: 'Once you have moved, we are still a single WhatsApp message away.',
+        },
+      ],
+    },
+    packages: {
+      label: 'Packages',
+      title: ['As much support', 'as you need.'],
+      featured: 'Most complete',
+      items: [
+        { title: 'Discovery Call', body: 'A one-hour, one-to-one call and a relocation roadmap made for you.' },
+        { title: 'Home & School', body: 'Choosing a neighbourhood, finding a home and the school process.' },
+        { title: 'Full Relocation', body: 'Every step, plus 30 days of personal support after you move.' },
+      ],
+      pricing: 'Every move is different. Pricing is set after our first conversation, based on what you need.',
+      ask: 'Ask about this package',
+      askPrefix: 'Hello, I would like to know more about this relocation package:',
+    },
+    cta: {
+      title: ['Let’s talk about your move.'],
+      button: 'Book a Call on WhatsApp',
+      whatsappMessage: 'Hello, I would like to book a call about relocating to Dubai.',
+    },
+    more: 'See the Details',
+  },
 
   enquiry: {
     meta: {

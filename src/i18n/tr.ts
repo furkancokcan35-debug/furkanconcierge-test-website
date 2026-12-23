@@ -36,6 +36,7 @@ export const tr = {
 
   nav: [
     { label: 'Hizmetler', href: '#hizmetler' },
+    { label: 'Taşınma', href: '/dubaiye-tasinma' },
     { label: 'Nasıl Çalışır', href: '#nasil-calisir' },
     { label: 'Neden Biz', href: '#neden-biz' },
     { label: 'SSS', href: '#sss' },
@@ -281,6 +282,73 @@ export const tr = {
   },
 
   stickyCta: 'WhatsApp’tan yazın',
+
+  relocation: {
+    meta: {
+      title: 'Dubai’ye Taşınma Danışmanlığı · Furkan Concierge',
+      description:
+        'Dubai’ye taşınan aileler ve bireyler için tek muhatap: semt seçimi, ev arama, okul, oturum vizesi, Emirates ID, şirket kurulumu ve ilk ayların tüm detayları.',
+    },
+    hero: {
+      eyebrow: 'Dubai’ye Taşınma Danışmanlığı',
+      titleLines: ['Yeni bir şehir,', 'tek bir muhatap.'],
+      accent: 'tek bir muhatap.',
+      lead:
+        'Dubai’ye taşınmayı düşünen ailelere ve bireylere, kararın ilk gününden yerleştikleri güne kadar eşlik ediyoruz. Hangi semtte yaşayacağınızdan çocuklarınızın okuluna, banka hesabınızdan şirket kurulumunuza kadar her adımı sizin için planlıyor, doğru kişilerle buluşturuyoruz.',
+      cta: 'WhatsApp’tan Görüşme Planlayın',
+      secondary: 'Paketleri inceleyin',
+      imageAlt: 'Şehir manzaralı, gün ışığı alan bir dairede yeni açılmış bir valiz',
+    },
+    steps: {
+      label: 'Neler Yapıyoruz?',
+      title: ['Kararın ilk gününden', 'yerleştiğiniz güne.'],
+      items: [
+        {
+          title: 'Ön görüşme',
+          body: 'Bütçenizi, iş durumunuzu, ailenizi ve yaşam tarzınızı dinliyor, size uygun semtleri ve yol haritasını birlikte çıkarıyoruz.',
+        },
+        {
+          title: 'Ev',
+          body: 'Bütçenize ve beklentinize göre güvenilir, lisanslı emlak danışmanlarıyla sizi buluşturuyoruz. Ev gezilerini planlıyor, sözleşme öncesi dikkat etmeniz gerekenleri anlatıyoruz.',
+        },
+        {
+          title: 'Okul',
+          body: 'Müfredat tercihinize göre okul kısa listesi hazırlıyor, okul ziyaretlerini ve başvuru takvimini organize ediyoruz.',
+        },
+        {
+          title: 'Resmi işlemler',
+          body: 'Oturum vizesi, Emirates ID ve şirket kurulumu için güvendiğimiz uzmanlara yönlendiriyor, süreci sizin adınıza takip ediyoruz.',
+        },
+        {
+          title: 'Günlük hayat',
+          body: 'Banka hesabı, telefon hattı, araç, sağlık sigortası ve elektrik-su aboneliği gibi ilk ayların tüm detaylarında yanınızdayız.',
+        },
+        {
+          title: 'İlk 30 gün',
+          body: 'Taşındıktan sonra da tek bir WhatsApp mesajıyla bize ulaşabilirsiniz.',
+        },
+      ],
+    },
+    packages: {
+      label: 'Paketler',
+      title: ['İhtiyacınız kadar', 'destek.'],
+      featured: 'En kapsamlı',
+      items: [
+        { title: 'Keşif Görüşmesi', body: '1 saatlik birebir görüşme ve size özel taşınma yol haritası.' },
+        { title: 'Ev ve Okul', body: 'Semt seçimi, ev arama ve okul süreci.' },
+        { title: 'Tam Taşınma', body: 'Tüm adımlar ve taşındıktan sonra 30 gün kişisel destek.' },
+      ],
+      pricing: 'Her taşınma farklıdır. Fiyatlandırma, ihtiyacınıza göre görüşme sonrası belirlenir.',
+      ask: 'Bu paketi sorun',
+      askPrefix: 'Merhaba, Dubai’ye taşınma danışmanlığı kapsamında şu paket hakkında bilgi almak istiyorum:',
+    },
+    cta: {
+      title: ['Taşınmayı konuşalım.'],
+      button: 'WhatsApp’tan Görüşme Planlayın',
+      whatsappMessage: 'Merhaba, Dubai’ye taşınma danışmanlığı için bir görüşme planlamak istiyorum.',
+    },
+    more: 'Detayları İnceleyin',
+  },
 
   enquiry: {
     meta: {

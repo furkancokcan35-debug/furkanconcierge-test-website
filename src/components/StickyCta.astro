@@ -6,12 +6,14 @@ import { useTranslations, type Locale } from '@/i18n';
 
 interface Props {
   locale?: Locale;
+  /** Prefilled WhatsApp message; defaults to the general enquiry. */
+  message?: string;
 }
-const { locale = 'tr' } = Astro.props;
+const { locale = 'tr', message } = Astro.props;
 const t = useTranslations(locale);
 ---
 <div class="sticky-cta" data-sticky-cta>
-  <a class="sticky-cta__link" href={whatsappLink(t.cta.whatsappMessage)} target="_blank" rel="noopener" tabindex="-1" data-sticky-link>
+  <a class="sticky-cta__link" href={whatsappLink(message ?? t.cta.whatsappMessage)} target="_blank" rel="noopener" tabindex="-1" data-sticky-link>
     <Icon name="whatsapp" class="sticky-cta__icon" />
     <span>{t.stickyCta}</span>
     <span class="btn__arrow" aria-hidden="true">→</span>

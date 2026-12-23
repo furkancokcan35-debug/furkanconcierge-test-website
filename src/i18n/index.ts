@@ -13,9 +13,9 @@ export function useTranslations(locale: Locale = defaultLocale) {
 
 /** Localised URL of every page. Add a key here when a new page is added. */
 export const routes = {
-  tr: { home: '/', enquiry: '/talep' },
-  en: { home: '/en/', enquiry: '/en/enquiry' },
-  es: { home: '/es/', enquiry: '/es/solicitud' },
+  tr: { home: '/', enquiry: '/talep', relocation: '/dubaiye-tasinma' },
+  en: { home: '/en/', enquiry: '/en/enquiry', relocation: '/en/moving-to-dubai' },
+  es: { home: '/es/', enquiry: '/es/solicitud', relocation: '/es/mudarse-a-dubai' },
 } as const satisfies Record<Locale, Record<string, string>>;
 export type Page = keyof (typeof routes)[Locale];
 

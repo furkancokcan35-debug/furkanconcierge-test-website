@@ -25,7 +25,7 @@ const servicesBase = isHomePath(locale, Astro.url.pathname) ? '' : routes[locale
         <h2 class="footer__heading" id="footer-services">{t.footer.servicesTitle}</h2>
         <ul role="list">
           {services.map((s) => (
-            <li><a class="footer__link" href={`${servicesBase}#${s.id}`}>{s.copy[locale].title}</a></li>
+            <li><a class="footer__link" href={s.page ? routes[locale][s.page] : `${servicesBase}#${s.id}`}>{s.copy[locale].title}</a></li>
           ))}
         </ul>
       </nav>

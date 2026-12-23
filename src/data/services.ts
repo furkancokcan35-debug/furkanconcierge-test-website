@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import type { Locale } from '@/i18n';
+import type { Locale, Page } from '@/i18n';
 
 import tour from '@/assets/images/service-tour.jpg';
 import nightlife from '@/assets/images/service-nightlife.jpg';
@@ -22,6 +22,8 @@ export interface Service {
   image: ImageMetadata;
   /** CSS object-position for the image crop. */
   focus?: string;
+  /** A page of its own with the full details; the card and footer link there. */
+  page?: Page;
   copy: Record<Locale, ServiceCopy>;
 }
 
@@ -197,6 +199,7 @@ export const services: Service[] = [
   {
     id: 'yerlesim-kisisel-asistanlik',
     image: relocation,
+    page: 'relocation',
     focus: '40% 50%',
     copy: {
       tr: {

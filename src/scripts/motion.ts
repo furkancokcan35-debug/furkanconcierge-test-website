@@ -12,7 +12,7 @@ window.__fcMotion = true;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = window.matchMedia('(min-width: 64rem)');
 /** Width at which the header shows its full nav instead of the menu button (see Header.astro). */
-const headerNav = window.matchMedia('(min-width: 72rem)');
+const headerNav = window.matchMedia('(min-width: 80rem)');
 
 /* ───────── Reveals ───────── */
 function initReveals() {
@@ -280,7 +280,7 @@ function initShowcase() {
 function initStickyCta() {
   const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
   const link = bar?.querySelector<HTMLElement>('[data-sticky-link]');
-  const hero = document.querySelector<HTMLElement>('.hero');
+  const hero = document.querySelector<HTMLElement>('.hero, [data-hero]');
   if (!bar || !link || !hero || !('IntersectionObserver' in window)) return;
   let pastHero = false;
   const zones = new Set<Element>();
